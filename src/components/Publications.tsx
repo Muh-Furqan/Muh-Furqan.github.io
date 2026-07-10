@@ -228,12 +228,12 @@ export default function Publications() {
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary text-sm bg-gray-50 focus:bg-white transition-colors font-sans"
             />
           </div>
-          <div className="flex gap-1.5 overflow-x-auto pb-1 shrink-0 font-sans text-xs font-semibold">
+          <div className="grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto pb-2 shrink-0 font-sans text-xs font-semibold max-w-full">
             {tagsList.map(t => (
               <button
                 key={t}
                 onClick={() => setSelectedTag(t)}
-                className={`px-3 py-2 rounded-sm whitespace-nowrap transition-all ${
+                className={`px-3 py-1.5 rounded-sm whitespace-nowrap transition-all ${
                   selectedTag === t ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
