@@ -23,42 +23,32 @@ Location: Nara, Japan
 -----------------------------------------
 EDUCATION
 -----------------------------------------
-PhD Candidate in Information Sciences (2023 - Present)
+Ph.D. in Information Sciences (2023 - Present)
 Nara Institute of Science and Technology (NAIST), Nara, Japan
-- Dissertation Topic: Context-Aware Blink Monitoring and Feedback
-- Advisor: Professor of Human-Computer Interaction Laboratory
+- Focus: Human-Computer Interaction (HCI) and Digital Wellbeing.
+- Research Topic: Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates.
 
-Master of Engineering in Computer Science (2021 - 2023)
-Graduate School of Engineering
-- GPA: 3.92/4.00
-- Focused on Computer Vision, Blink Kinematics, and Edge ML
+Master's Degree (Completed)
+Hasanuddin University, Makassar, Indonesia
+- Focus: Advanced computing, system analysis, and research methodologies.
 
------------------------------------------
-RESEARCH EXPERIENCE
------------------------------------------
-Graduate Researcher (2023 - Present)
-HCI Laboratory, NAIST
-- Lead design and implementation of EyeWise Systems (1.1 & 2.0).
-- Conducted controlled user studies evaluating eye fatigue and cognitive load.
-- Analyzed physiological signals using Python, PyTorch, and OpenCV.
-
-Research Intern (2024)
-Kyoto Research Institute of Well-being Technologies
-- Engineered high-precision gaze tracking pipelines on standard webcams.
-- Integrated adaptive feedback mechanics inside office productivity tool suites.
+Bachelor's Degree (Completed)
+Universitas Dipa Makassar, Makassar, Indonesia
+- Focus: Information technology, programming, and software engineering.
 
 -----------------------------------------
-KEY PUBLICATIONS
+RESEARCH INTERESTS
 -----------------------------------------
-1. M. Furqan Rasyid, et al. "Context-aware Adaptive Blink Monitoring and Feedback for Supporting Healthy Blinking during Screen Use." Sensors and Materials journal, 2024.
-2. M. Furqan Rasyid, et al. "A Systematic Literature Mapping of Sensor-Based Interventions for Digital Eye Strain." IEEE Transactions on Human-Machine Systems (Under Review, 2025).
+Human-Computer Interaction (HCI), Digital Wellbeing, Computer Vision,
+Machine Learning, Eye Tracking, Intelligent User Interfaces.
 
 -----------------------------------------
-AWARDS & FELLOWSHIPS
+SELECTED PUBLICATIONS
 -----------------------------------------
-- NAIST Research Assistant Fellowship (2023 - 2026)
-- Best Paper Nominee, International Symposium on Digital Well-being (2024)
-- Dean's List for Academic Excellence, Master's Program (2023)
+1. Rasyid, MF; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K. "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use." International Conference on Mobile Computing and Ubiquitous Systems, 2025.
+2. Muhammad, FR; Tomokazu, M; Yuki, M; Hirohiko, S; Keiichi, Y. "EyeWise: A Nudge Theory-Based Approach to Enhancing Blink Behavior in Computer Users." Multimedia Communication and Distributed Processing Workshop, 2024.
+3. Rasyid, MF; Rizal, M; Musu, W; Hadis, MS. "A Machine Learning Approach to Eye Blink Detection in Low-Light Videos." JUTIF, 2023.
+4. Suradi, AAM; Alam, S; Mushaf, M; Rasyid, MF; Djafar, I. "Sistem Deteksi Kantuk Pengemudi Mobil Berdasarkan Analisis Rasio Mata Menggunakan Computer Vision." JUKI, 2023.
     `;
 
     const blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
@@ -139,7 +129,7 @@ AWARDS & FELLOWSHIPS
                     </div>
                     <div className="flex items-center gap-2">
                       <Globe className="w-4 h-4 text-gray-400 shrink-0" />
-                      <span>naist.jp/hci-lab/rasyid</span>
+                      <span>github.com/Muh-Furqan</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-gray-400 shrink-0" />
@@ -147,7 +137,7 @@ AWARDS & FELLOWSHIPS
                     </div>
                     <div className="flex items-center gap-2">
                       <Award className="w-4 h-4 text-gray-400 shrink-0" />
-                      <span>HCI Researcher</span>
+                      <span>HCI &amp; Intelligent UI Researcher</span>
                     </div>
                   </div>
                 </div>
@@ -158,7 +148,7 @@ AWARDS & FELLOWSHIPS
                   <div>
                     <h2 className="font-sans text-xs uppercase font-bold tracking-wider text-primary border-b border-gray-200 pb-1 mb-3">Professional Summary</h2>
                     <p className="text-gray-600">
-                      Researcher specialized in Human-Computer Interaction (HCI) and digital well-being. Passionate about designing robust, lightweight, context-aware sensor technologies and adaptive human-centric computing to improve user physical health and mitigate visual fatigue in modern high-performance environments.
+                      Researcher specializing in Human-Computer Interaction (HCI) and intelligent user interfaces. Passionate about designing context-aware adaptive systems that support digital wellbeing, physical eye health, and optimized human-technology interaction.
                     </p>
                   </div>
 
@@ -170,57 +160,35 @@ AWARDS & FELLOWSHIPS
                     <div className="space-y-4">
                       <div>
                         <div className="flex justify-between items-start font-sans font-semibold text-gray-900 mb-0.5">
-                          <h3>PhD Candidate in Information Sciences</h3>
+                          <h3>Ph.D. in Information Sciences</h3>
                           <span className="text-gray-500 font-mono text-xs">2023 - Present</span>
                         </div>
-                        <p className="text-primary font-medium">Nara Institute of Science and Technology (NAIST), Japan</p>
+                        <p className="text-primary font-medium">Nara Institute of Science and Technology (NAIST), Nara, Japan</p>
                         <p className="text-gray-500 mt-1">
-                          Dissertation focus: Context-aware eye-blink monitoring architectures and non-intrusive feedback loops.
+                          Focus: Human-Computer Interaction (HCI) and Digital Wellbeing. Developing context-aware blink monitoring architectures and non-intrusive feedback loops.
                         </p>
                       </div>
 
                       <div>
                         <div className="flex justify-between items-start font-sans font-semibold text-gray-900 mb-0.5">
-                          <h3>Master of Engineering in Computer Science</h3>
-                          <span className="text-gray-500 font-mono text-xs">2021 - 2023</span>
+                          <h3>Master's Degree</h3>
+                          <span className="text-gray-500 font-mono text-xs">Completed</span>
                         </div>
-                        <p className="text-primary font-medium">Graduate School of Engineering, Japan</p>
+                        <p className="text-primary font-medium">Hasanuddin University, Makassar, Indonesia</p>
                         <p className="text-gray-500 mt-1">
-                          Thesis: Velocity Tracking and Classification of Eye Blinks via Lightweight Local CNNs (GPA: 3.92/4.00).
+                          Advanced coursework and research foundations in computing and system analysis.
                         </p>
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Experience */}
-                  <div>
-                    <h2 className="font-sans text-xs uppercase font-bold tracking-wider text-primary border-b border-gray-200 pb-1 mb-4 flex items-center gap-1.5">
-                      <Briefcase className="w-4 h-4" /> Experience
-                    </h2>
-                    <div className="space-y-4">
-                      <div>
-                        <div className="flex justify-between items-start font-sans font-semibold text-gray-900 mb-0.5">
-                          <h3>Graduate Researcher</h3>
-                          <span className="text-gray-500 font-mono text-xs">2023 - Present</span>
-                        </div>
-                        <p className="text-primary font-medium">Human-Computer Interaction Laboratory, NAIST</p>
-                        <ul className="list-disc pl-4 mt-2 space-y-1 text-gray-600">
-                          <li>Designed EyeWise 1.1 and 2.0 prototypes utilizing local camera-based sensing.</li>
-                          <li>Conducted controlled user trials with 40+ participants utilizing professional eye-trackers and EEG telemetry.</li>
-                          <li>Developed custom Python, PyTorch, and OpenCV algorithms for real-time blink analysis.</li>
-                        </ul>
-                      </div>
 
                       <div>
                         <div className="flex justify-between items-start font-sans font-semibold text-gray-900 mb-0.5">
-                          <h3>Research Intern</h3>
-                          <span className="text-gray-500 font-mono text-xs">2024</span>
+                          <h3>Bachelor's Degree</h3>
+                          <span className="text-gray-500 font-mono text-xs">Completed</span>
                         </div>
-                        <p className="text-primary font-medium">Kyoto Research Institute of Well-being Technologies</p>
-                        <ul className="list-disc pl-4 mt-2 space-y-1 text-gray-600">
-                          <li>Accelerated blink landmark detection speeds by 25% on lightweight consumer monitors.</li>
-                          <li>Assisted in formatting standard product guidelines for commercial office software integration.</li>
-                        </ul>
+                        <p className="text-primary font-medium">Universitas Dipa Makassar, Makassar, Indonesia</p>
+                        <p className="text-gray-500 mt-1">
+                          Gained a solid foundation in core information technology, programming, and software engineering.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -231,19 +199,19 @@ AWARDS & FELLOWSHIPS
                     <div className="space-y-3 font-sans">
                       <div className="p-3 bg-gray-50 rounded border border-gray-150">
                         <p className="font-semibold text-gray-900 text-xs">
-                          M. Furqan Rasyid, et al. "Context-aware Adaptive Blink Monitoring and Feedback for Supporting Healthy Blinking during Screen Use."
+                          Rasyid, MF; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K. "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use."
                         </p>
                         <p className="text-gray-500 mt-1">
-                          Accepted in <span className="text-primary font-medium italic">Sensors and Materials journal</span>, 2024.
+                          Accepted in <span className="text-primary font-medium italic">International Conference on Mobile Computing and Ubiquitous Systems</span>, 2025.
                         </p>
                       </div>
 
                       <div className="p-3 bg-gray-50 rounded border border-gray-150">
                         <p className="font-semibold text-gray-900 text-xs">
-                          M. Furqan Rasyid, et al. "A Systematic Literature Mapping of Sensor-Based Interventions for Digital Eye Strain."
+                          Muhammad, FR; Tomokazu, M; Yuki, M; Hirohiko, S; Keiichi, Y. "EyeWise: A Nudge Theory-Based Approach to Enhancing Blink Behavior in Computer Users."
                         </p>
                         <p className="text-gray-500 mt-1">
-                          Under review in <span className="text-gray-700 italic">IEEE Transactions on Human-Machine Systems</span>, 2025.
+                          Accepted in <span className="text-gray-700 italic font-medium">Multimedia Communication and Distributed Processing Workshop</span>, 2024.
                         </p>
                       </div>
                     </div>
@@ -255,11 +223,11 @@ AWARDS & FELLOWSHIPS
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
                       <div>
                         <span className="font-bold text-gray-900 block mb-1">Research Areas</span>
-                        <p className="text-gray-600">Human-Computer Interaction (HCI), Computer Vision Syndrome (CVS), Eye-Blink Dynamics, Cognitive Load Sensing, Physiological Computing.</p>
+                        <p className="text-gray-600">Human-Computer Interaction (HCI), Digital Wellbeing, Eye-Blink Dynamics, Cognitive Load Analysis, Computer Vision.</p>
                       </div>
                       <div>
-                        <span className="font-bold text-gray-900 block mb-1">Technical Stacks</span>
-                        <p className="text-gray-600">Python (PyTorch, OpenCV, Pandas, NumPy, Scikit-learn), C/C++, MATLAB, React/TS for dashboard interfaces, Git, LaTeX, SPSS.</p>
+                        <span className="font-bold text-gray-900 block mb-1">Technical Skills</span>
+                        <p className="text-gray-600">Python, Machine Learning (PyTorch, OpenCV, Scikit-learn), IoT System Design, React/TypeScript for user interface testbeds.</p>
                       </div>
                     </div>
                   </div>
@@ -267,7 +235,7 @@ AWARDS & FELLOWSHIPS
 
                 {/* Print Only Footer */}
                 <div className="hidden print:block mt-12 pt-4 border-t border-gray-300 text-center text-xs text-gray-400 font-mono">
-                  Academic CV of M. Furqan Rasyid • Generated on June 24, 2026 • naist.jp/hci-lab/rasyid
+                  Academic CV of M. Furqan Rasyid • github.com/Muh-Furqan
                 </div>
               </div>
             </div>
