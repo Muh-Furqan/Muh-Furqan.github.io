@@ -4,7 +4,7 @@ export const biography = {
   short: "Hi, I'm Furqan. I am a researcher specializing in Human-Computer Interaction (HCI) and intelligent user interfaces. Currently, I am pursuing my PhD in Information Sciences at the Nara Institute of Science and Technology (NAIST) in Japan.",
   detailed: "My work sits at the intersection of technology, behavioral design, and digital health. I focus on developing context-aware adaptive systems—such as EyeWise—designed to monitor user behavior and provide real-time, non-intrusive feedback to support digital wellbeing and eye health during screen use.",
   methodology: "Driven by a passion for creating technology that cares for its users, I aim to bridge the gap between complex data and intuitive, human-centric solutions.",
-  status: "Actively seeking postdoctoral or professional research positions in Japan starting in September 2026.",
+  status: "",
   whatIDo: [
     {
       title: "HCI & System Design",

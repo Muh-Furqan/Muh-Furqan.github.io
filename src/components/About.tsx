@@ -103,12 +103,14 @@ export default function About({ isBioExpandedByDefault }: AboutProps) {
             </div>
 
             {/* Seeking / Callout Box */}
-            <div className="bg-gray-50 border-l-4 border-primary p-5 rounded-r mt-6">
-              <p className="font-sans text-sm text-primary font-semibold flex items-start gap-3">
-                <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-                <span>{biography.status}</span>
-              </p>
-            </div>
+            {biography.status && (
+              <div className="bg-gray-50 border-l-4 border-primary p-5 rounded-r mt-6">
+                <p className="font-sans text-sm text-primary font-semibold flex items-start gap-3">
+                  <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                  <span>{biography.status}</span>
+                </p>
+              </div>
+            )}
 
             {/* Toggle Timeline Action */}
             <div className="mt-6 flex justify-start">
