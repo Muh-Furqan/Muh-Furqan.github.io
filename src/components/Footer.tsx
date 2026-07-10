@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Globe, FileText } from 'lucide-react';
+import { Mail, Linkedin, Globe, FileText, GraduationCap } from 'lucide-react';
 
 interface FooterProps {
   onOpenCV: () => void;
@@ -16,7 +16,7 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
         </div>
 
         {/* Right Social & Actions wrapper */}
-        <div className="flex flex-wrap gap-6 items-center justify-center font-sans text-xs">
+        <div className="flex flex-wrap gap-5 items-center justify-center font-sans text-xs">
           <button
             onClick={onOpenContact}
             className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
@@ -26,7 +26,7 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
           </button>
           
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/muhammad-furqan-rasyid-6a32951a6/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
@@ -36,13 +36,33 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
           </a>
 
           <a
-            href="https://scholar.google.com"
+            href="https://scholar.google.com/citations?user=0BpWFwMAAAAJ"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <GraduationCap className="w-3.5 h-3.5" />
+            Scholar
+          </a>
+
+          <a
+            href="https://www.researchgate.net/profile/Muhammad-Furqan-Rasyid?ev=hdr_xprf"
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5" />
-            Google Scholar
+            ResearchGate
+          </a>
+
+          <a
+            href="https://orcid.org/0009-0007-3393-5039"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Globe className="w-3.5 h-3.5 text-emerald-600" />
+            ORCID
           </a>
 
           {/* Download CV Uppercase block button */}
