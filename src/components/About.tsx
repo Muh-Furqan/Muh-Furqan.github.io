@@ -38,14 +38,25 @@ export default function About({ isBioExpandedByDefault }: AboutProps) {
   return (
     <section id="about" className="py-20 border-b border-gray-100 px-6 md:px-16 max-w-[1200px] mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16">
-        {/* Left Column: Heading */}
+        {/* Left Column: Heading & Photo */}
         <div className="md:col-span-4">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-primary sticky top-24">
-            About
-          </h2>
-          <p className="font-sans text-xs text-gray-400 uppercase tracking-wider font-semibold mt-2 block">
-            Academic profile &amp; path
-          </p>
+          <div className="sticky top-24 space-y-6">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-primary">
+                About
+              </h2>
+              <p className="font-sans text-xs text-gray-400 uppercase tracking-wider font-semibold mt-2 block">
+                Academic profile &amp; path
+              </p>
+            </div>
+            <div className="aspect-[3/4] w-full rounded-lg overflow-hidden border border-gray-200/80 shadow-sm bg-gray-50">
+              <img 
+                src="./profile.jpg" 
+                alt="Muhammad Furqan Rasyid" 
+                className="w-full h-full object-cover object-center transition-all duration-500 hover:scale-[1.02]"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Right Column: Bio details */}
