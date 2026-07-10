@@ -36,13 +36,13 @@ export default function Hero({ onReadBio }: HeroProps) {
         </p>
 
         {/* Interactive Action Triggers */}
-        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-2">
           <a
-            href="#research"
+            href="#publications"
             className="bg-primary text-white px-6 py-3 rounded text-center hover:bg-primary/95 transition-all font-sans text-sm font-semibold flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-[0.98]"
           >
             <Eye className="w-4 h-4" />
-            View Research
+            View Publications
           </a>
           <button
             onClick={onReadBio}
