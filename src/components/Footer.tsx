@@ -1,0 +1,60 @@
+import { Mail, Linkedin, Globe, FileText } from 'lucide-react';
+
+interface FooterProps {
+  onOpenCV: () => void;
+  onOpenContact: () => void;
+}
+
+export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
+  return (
+    <footer className="bg-gray-50 border-t border-gray-100 w-full py-10 px-6 md:px-16 mt-20 select-none">
+      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        
+        {/* Left Credit Info */}
+        <div className="font-sans text-xs text-gray-400 font-semibold text-center md:text-left">
+          © 2026 Muhammad Furqan Rasyid. Built for academic excellence.
+        </div>
+
+        {/* Right Social & Actions wrapper */}
+        <div className="flex flex-wrap gap-6 items-center justify-center font-sans text-xs">
+          <button
+            onClick={onOpenContact}
+            className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            Email
+          </button>
+          
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Linkedin className="w-3.5 h-3.5" />
+            LinkedIn
+          </a>
+
+          <a
+            href="https://scholar.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-500 hover:text-primary transition-colors duration-200 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            Google Scholar
+          </a>
+
+          {/* Download CV Uppercase block button */}
+          <button
+            onClick={onOpenCV}
+            className="bg-primary text-white px-4 py-2 rounded font-sans text-xs font-semibold hover:bg-primary/95 transition-all duration-200 uppercase tracking-widest flex items-center gap-1.5 shadow-sm active:scale-98"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            Download CV
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Academic Portfolio",
+  "description": "An elegant, responsive academic portfolio website for M. Furqan Rasyid, showcasing research, publications, skills, and biography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
