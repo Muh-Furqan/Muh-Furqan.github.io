@@ -115,10 +115,6 @@ export default function Research() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-gray-100 pb-4">
         <div>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-primary">Key Research</h2>
-          <p className="font-sans text-xs text-gray-400 uppercase tracking-wider font-semibold mt-2">
-            Doctoral theses, systems, and mapping studies
-          </p>
         </div>
 
         {/* View Mode Toggle */}

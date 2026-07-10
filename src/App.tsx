@@ -2,7 +2,6 @@ import { useState, useRef } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-import Research from './components/Research';
 import Publications from './components/Publications';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
@@ -38,9 +37,6 @@ export default function App() {
 
         {/* Biography / About Section */}
         <About isBioExpandedByDefault={isBioExpanded} />
-
-        {/* Key Projects & Interactive Lab simulation */}
-        <Research />
 
         {/* Scientific literature & Citations graphs */}
         <Publications />

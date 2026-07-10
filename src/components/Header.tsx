@@ -20,7 +20,6 @@ export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
 
   const navLinks = [
     { name: 'About', href: '#about' },
-    { name: 'Research', href: '#research' },
     { name: 'Publications', href: '#publications' },
     { name: 'Skills', href: '#skills' }
   ];

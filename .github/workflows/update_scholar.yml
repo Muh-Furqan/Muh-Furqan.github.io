@@ -1,0 +1,53 @@
+name: Update Scholar Data (Auto-Sync)
+
+on:
+  schedule:
+    - cron: '0 2 * * 0'   # Every Sunday at 02:00 UTC
+  workflow_dispatch:       # Also allows manual trigger from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-scholar-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run Scholar Data Updater
+        run: python scripts/update_scholar_data.py
+
+      - name: Commit updated data if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/scholar_data.json
+          if git diff --staged --quiet; then
+            echo "No changes detected in scholar_data.json – skipping commit."
+          else
+            git commit -m "auto: update scholar data [skip ci]"
+            git push
+            echo "Committed and pushed updated scholar_data.json"
+          fi
+
+      - name: Trigger deploy if data changed
+        if: success()
+        run: |
+          # Check if we pushed a commit (if diff was not empty, we pushed)
+          CHANGED=$(git log --oneline -1 --format="%s" | grep "auto: update scholar data" || true)
+          if [ -n "$CHANGED" ]; then
+            echo "Data changed — triggering rebuild via empty commit"
+            git commit --allow-empty -m "chore: trigger rebuild after scholar data update"
+            git push
+          fi

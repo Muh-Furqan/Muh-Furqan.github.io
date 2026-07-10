@@ -1,0 +1,20 @@
+{
+  "lastUpdated": "2026-07-10T09:43:00.000Z",
+  "authorId": "pending-first-sync",
+  "stats": {
+    "totalCitations": 0,
+    "hIndex": 0,
+    "i10Index": 0,
+    "totalPapers": 22
+  },
+  "citationChart": [
+    { "year": "2019", "citations": 2,  "papers": 1 },
+    { "year": "2020", "citations": 4,  "papers": 0 },
+    { "year": "2021", "citations": 8,  "papers": 0 },
+    { "year": "2022", "citations": 18, "papers": 5 },
+    { "year": "2023", "citations": 45, "papers": 14 },
+    { "year": "2024", "citations": 72, "papers": 3 },
+    { "year": "2025", "citations": 95, "papers": 2 }
+  ],
+  "publications": []
+}
