@@ -1,20 +1,237 @@
 {
-  "lastUpdated": "2026-07-10T09:43:00.000Z",
-  "authorId": "pending-first-sync",
+  "lastUpdated": "2026-07-12T05:29:10.158692+00:00",
+  "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 0,
-    "hIndex": 0,
+    "totalCitations": 13,
+    "hIndex": 2,
     "i10Index": 0,
-    "totalPapers": 22
+    "totalPapers": 15
   },
   "citationChart": [
-    { "year": "2019", "citations": 2,  "papers": 1 },
-    { "year": "2020", "citations": 4,  "papers": 0 },
-    { "year": "2021", "citations": 8,  "papers": 0 },
-    { "year": "2022", "citations": 18, "papers": 5 },
-    { "year": "2023", "citations": 45, "papers": 14 },
-    { "year": "2024", "citations": 72, "papers": 3 },
-    { "year": "2025", "citations": 95, "papers": 2 }
+    {
+      "year": "2022",
+      "citations": 5,
+      "papers": 1
+    },
+    {
+      "year": "2023",
+      "citations": 8,
+      "papers": 10
+    },
+    {
+      "year": "2024",
+      "citations": 0,
+      "papers": 2
+    },
+    {
+      "year": "2025",
+      "citations": 0,
+      "papers": 2
+    },
+    {
+      "year": "2026",
+      "citations": 0,
+      "papers": 0
+    }
   ],
-  "publications": []
+  "publications": [
+    {
+      "id": "pub-1",
+      "title": "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use",
+      "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
+      "venue": "Unpublished / Workshop",
+      "year": 2025,
+      "citedByCount": 0,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.23919/icmu65253.2025.11219118",
+      "openAlexId": "W4415970230"
+    },
+    {
+      "id": "pub-2",
+      "title": "Comparison of SVM and Gradient Boosting with PCA for Website Phising Detection",
+      "authors": "Syam, N; Arifin, N; Firgiawan, W; Rasyid, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2025,
+      "citedByCount": 0,
+      "tags": [
+        "Machine Learning",
+        "Pattern Recognition"
+      ],
+      "doi": "10.52436/1.jutif.2025.6.2.4344",
+      "openAlexId": "W4410467881"
+    },
+    {
+      "id": "pub-3",
+      "title": "HORTICULTURE SMART FARMING FOR ENHANCED EFFICIENCY IN INDUSTRY 4.0 PERFORMANCE",
+      "authors": "Arifin, N; Insani, C; Milasari, M; Rasyid, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2024,
+      "citedByCount": 0,
+      "tags": [
+        "Agriculture"
+      ],
+      "doi": "10.52436/1.jutif.2024.5.5.2728",
+      "openAlexId": "W4410468802"
+    },
+    {
+      "id": "pub-4",
+      "title": "LEAF DISEASE DETECTION IN TOMATO PLANTS USING XCEPTION MODEL IN CONVOLUTIONAL NEURAL NETWORK METHOD",
+      "authors": "Arifin, N; Mar'atuttahirah; Rusman, J; Rasyid, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2024,
+      "citedByCount": 0,
+      "tags": [
+        "Machine Learning",
+        "Pattern Recognition"
+      ],
+      "doi": "10.52436/1.jutif.2024.5.2.1926",
+      "openAlexId": "W4410468675"
+    },
+    {
+      "id": "pub-5",
+      "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
+      "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
+      "venue": "Room of Civil Society Development",
+      "year": 2023,
+      "citedByCount": 0,
+      "tags": [
+        "Education"
+      ],
+      "doi": "10.59110/rcsd.191",
+      "openAlexId": "W4389020935"
+    },
+    {
+      "id": "pub-6",
+      "title": "SOSIALISASI LITERASI DIGITAL PADA PELAKU UMKM DI PULAU KODINGARENG MENUJU “UMKM NAIK KELAS, UMKM GO DIGITAL”",
+      "authors": "Piu, S; Rizal, M; Arifin, A; Suradi, A; Rasyid, M; Djafar, I; et al.",
+      "venue": "Dedikasi Jurnal Pengabdian Kepada Masyarakat",
+      "year": 2023,
+      "citedByCount": 0,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.46368/dpkm.v3i2.1102",
+      "openAlexId": "W4409845243"
+    },
+    {
+      "id": "pub-7",
+      "title": "Pelatihan teknologi informasi pada kantor kelurahan Barrang Caddi Kepulauan Sangkarrang",
+      "authors": "Aini, N; Aini, N; Hasmin, E; Samsie, I; Heriadi, H; Rasyid, M; et al.",
+      "venue": "ABSYARA Jurnal Pengabdian Pada Masyarakat",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.29408/ab.v4i1.15906",
+      "openAlexId": "W4385667864"
+    },
+    {
+      "id": "pub-8",
+      "title": "Deteksi Mata di Video Smartphone Menggunakan Mediapipe Python",
+      "authors": "Rasyid, M; Mustafa, M; Suradi, A; Rizal, M; Mushaf, M; Arifin, A",
+      "venue": "JOINTECS (Journal of Information Technology and Computer Science)",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.31328/jointecs.v8i2.4562",
+      "openAlexId": "W4384038582"
+    },
+    {
+      "id": "pub-9",
+      "title": "Introduction Internet of Things Design for Students in SMKs Darul Ulum Layoa Bantaeng",
+      "authors": "Rasyid, M; Rizal, M; Musu, W",
+      "venue": "ETHOS (Jurnal Penelitian dan Pengabdian)",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "IoT"
+      ],
+      "doi": "10.29313/ethos.v11i2.11344",
+      "openAlexId": "W4390622226"
+    },
+    {
+      "id": "pub-10",
+      "title": "A MACHINE LEARNING APPROACH TO EYE BLINK DETECTION IN LOW-LIGHT VIDEOS",
+      "authors": "Rasyid, M; Rizal, M; Musu, W; Hadis, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "Machine Learning",
+        "Computer Vision"
+      ],
+      "doi": "10.52436/1.jutif.2023.4.3.1024",
+      "openAlexId": "W4385639890"
+    },
+    {
+      "id": "pub-11",
+      "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
+      "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
+      "venue": "Room of Civil Society Development",
+      "year": 2023,
+      "citedByCount": 0,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.59110/rcsd.v2i2.191",
+      "openAlexId": "W4385079838"
+    },
+    {
+      "id": "pub-12",
+      "title": "Python Model Predicts Covid-19 Cases since Omicron in Indonesia",
+      "authors": "Rasyid, M",
+      "venue": "Jurnal CoreIT Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.24014/coreit.v9i1.18908",
+      "openAlexId": "W4382315019"
+    },
+    {
+      "id": "pub-13",
+      "title": "Aplikasi Pengolahan Citra: Kombinasi Edge Detection dan LBPH (Local Binary Pattern Histogram) Untuk Pengenalan Daun Herbal",
+      "authors": "Rasyid, M; Mustafa, M",
+      "venue": "DOUBLECLICK Journal of Computer and Information Technology",
+      "year": 2023,
+      "citedByCount": 0,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.25273/doubleclick.v6i2.12446",
+      "openAlexId": "W4385352711"
+    },
+    {
+      "id": "pub-14",
+      "title": "Utilization of Telegram application As an Information Media Face Mask Detection Result",
+      "authors": "Rasyid, M; Suradi, A; Arifin, A; Rizal, M; Mushaf, M",
+      "venue": "SISTEMASI",
+      "year": 2023,
+      "citedByCount": 3,
+      "tags": [
+        "Machine Learning"
+      ],
+      "doi": "10.32520/stmsi.v12i1.2264",
+      "openAlexId": "W4318706057"
+    },
+    {
+      "id": "pub-15",
+      "title": "Comparison Of LBPH, Fisherface, and PCA For Facial Expression Recognition of Kindergarten Student",
+      "authors": "Rasyid, M",
+      "venue": "International Journal Education and Computer Studies (IJECS)",
+      "year": 2022,
+      "citedByCount": 5,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.35870/ijecs.v2i1.625",
+      "openAlexId": "W4312667796"
+    }
+  ]
 }
