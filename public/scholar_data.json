@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-10-04T07:49:20.944850+00:00",
+  "lastUpdated": "2026-10-11T08:21:11.378210+00:00",
   "authorId": "A5039859155",
   "stats": {
     "totalCitations": 13,
     "hIndex": 2,
     "i10Index": 0,
-    "totalPapers": 23
+    "totalPapers": 22
   },
   "citationChart": [
     {
@@ -16,7 +16,7 @@
     {
       "year": "2023",
       "citations": 8,
-      "papers": 15
+      "papers": 14
     },
     {
       "year": "2024",
@@ -145,19 +145,6 @@
     },
     {
       "id": "pub-9",
-      "title": "SOSIALISASI LITERASI DIGITAL PADA PELAKU UMKM DI PULAU KODINGARENG MENUJU “UMKM NAIK KELAS, UMKM GO DIGITAL”",
-      "authors": "Piu, S; Rizal, M; Arifin, A; Suradi, A; Rasyid, M; Djafar, I; et al.",
-      "venue": "Dedikasi Jurnal Pengabdian Kepada Masyarakat",
-      "year": 2023,
-      "citedByCount": 0,
-      "tags": [
-        "Research"
-      ],
-      "doi": null,
-      "openAlexId": "W7216827702"
-    },
-    {
-      "id": "pub-10",
       "title": "Pelatihan teknologi informasi pada kantor kelurahan Barrang Caddi Kepulauan Sangkarrang",
       "authors": "Aini, N; Hasmin, E; Heriadi, H; Samsie, I; Aisa, S; Rasyid, M; et al.",
       "venue": "ABSYARA Jurnal Pengabdian Pada Masyarakat",
@@ -170,7 +157,7 @@
       "openAlexId": "W4385667864"
     },
     {
-      "id": "pub-11",
+      "id": "pub-10",
       "title": "Deteksi Mata di Video Smartphone Menggunakan Mediapipe Python",
       "authors": "Rasyid, M; Mustafa, M; Suradi, A; Rizal, M; Mushaf, M; Arifin, A",
       "venue": "JOINTECS (Journal of Information Technology and Computer Science)",
@@ -183,7 +170,7 @@
       "openAlexId": "W4384038582"
     },
     {
-      "id": "pub-12",
+      "id": "pub-11",
       "title": "Introduction Internet of Things Design for Students in SMKs Darul Ulum Layoa Bantaeng",
       "authors": "Rasyid, M; Rizal, M; Musu, W",
       "venue": "ETHOS (Jurnal Penelitian dan Pengabdian)",
@@ -196,7 +183,7 @@
       "openAlexId": "W4390622226"
     },
     {
-      "id": "pub-13",
+      "id": "pub-12",
       "title": "A MACHINE LEARNING APPROACH TO EYE BLINK DETECTION IN LOW-LIGHT VIDEOS",
       "authors": "Rasyid, M; Rizal, M; Musu, W; Hadis, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
@@ -210,7 +197,7 @@
       "openAlexId": "W4385639890"
     },
     {
-      "id": "pub-14",
+      "id": "pub-13",
       "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
       "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
       "venue": "Room of Civil Society Development",
@@ -223,7 +210,7 @@
       "openAlexId": "W4385079838"
     },
     {
-      "id": "pub-15",
+      "id": "pub-14",
       "title": "Python Model Predicts Covid-19 Cases since Omicron in Indonesia",
       "authors": "Rasyid, M",
       "venue": "Jurnal CoreIT Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
@@ -236,7 +223,7 @@
       "openAlexId": "W4382315019"
     },
     {
-      "id": "pub-16",
+      "id": "pub-15",
       "title": "Aplikasi Pengolahan Citra: Kombinasi Edge Detection dan LBPH (Local Binary Pattern Histogram) Untuk Pengenalan Daun Herbal",
       "authors": "Rasyid, M; Mustafa, M",
       "venue": "DOUBLECLICK Journal of Computer and Information Technology",
@@ -249,7 +236,7 @@
       "openAlexId": "W4385352711"
     },
     {
-      "id": "pub-17",
+      "id": "pub-16",
       "title": "Perancangan Sistem Absensi Lapangan Berbasis Web Pada PT. Entolu Buana Mandiri",
       "authors": "Imran, ,; Irsal, I; Rasyid, M; Arifin, S",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -262,7 +249,7 @@
       "openAlexId": "W7215716680"
     },
     {
-      "id": "pub-18",
+      "id": "pub-17",
       "title": "Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
       "authors": "Suradi, A; Rasyid, M; Mushaf, M; Rizal, M",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -276,7 +263,7 @@
       "openAlexId": "W7215783593"
     },
     {
-      "id": "pub-19",
+      "id": "pub-18",
       "title": "Sistem Informasi Penyewaan Mobil Berbasis Web Pada CV Relis Jaya Rajasa",
       "authors": "Mushaf, M; Mahersatillah, A; Rasyid, M; Dewi, I",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -289,7 +276,7 @@
       "openAlexId": "W7216237159"
     },
     {
-      "id": "pub-20",
+      "id": "pub-19",
       "title": "Utilization of Telegram application As an Information Media Face Mask Detection Result",
       "authors": "Rasyid, M; Suradi, A; Arifin, A; Rizal, M; Mushaf, M",
       "venue": "SISTEMASI",
@@ -302,7 +289,7 @@
       "openAlexId": "W4318706057"
     },
     {
-      "id": "pub-21",
+      "id": "pub-20",
       "title": "Sistem Perhitungan Jumlah Kendaraan Berbasis Computer Vision",
       "authors": "Suradi, A; Rasyid, M; Nasaruddin, N",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -315,7 +302,7 @@
       "openAlexId": "W7215895881"
     },
     {
-      "id": "pub-22",
+      "id": "pub-21",
       "title": "Prediksi penyebaran Sub Varian omicron di Indonesia menggunakan Machine Learning",
       "authors": "Rasyid, M; Imran, ,; Mahersatillah, A",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -328,7 +315,7 @@
       "openAlexId": "W7216466825"
     },
     {
-      "id": "pub-23",
+      "id": "pub-22",
       "title": "Comparison Of LBPH, Fisherface, and PCA For Facial Expression Recognition of Kindergarten Student",
       "authors": "Rasyid, M",
       "venue": "International Journal Education and Computer Studies (IJECS)",
