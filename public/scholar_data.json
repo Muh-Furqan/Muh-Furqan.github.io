@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-10-11T08:21:11.378210+00:00",
+  "lastUpdated": "2026-10-18T06:59:53.746051+00:00",
   "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 13,
+    "totalCitations": 15,
     "hIndex": 2,
     "i10Index": 0,
     "totalPapers": 22
@@ -10,13 +10,13 @@
   "citationChart": [
     {
       "year": "2022",
-      "citations": 5,
-      "papers": 3
+      "citations": 7,
+      "papers": 4
     },
     {
       "year": "2023",
       "citations": 8,
-      "papers": 14
+      "papers": 13
     },
     {
       "year": "2024",
@@ -119,19 +119,6 @@
     },
     {
       "id": "pub-7",
-      "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
-      "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
-      "venue": "Room of Civil Society Development",
-      "year": 2023,
-      "citedByCount": 0,
-      "tags": [
-        "Education"
-      ],
-      "doi": "10.59110/rcsd.191",
-      "openAlexId": "W4389020935"
-    },
-    {
-      "id": "pub-8",
       "title": "SOSIALISASI LITERASI DIGITAL PADA PELAKU UMKM DI PULAU KODINGARENG MENUJU “UMKM NAIK KELAS, UMKM GO DIGITAL”",
       "authors": "Piu, S; Rizal, M; Arifin, A; Suradi, A; Rasyid, M; Djafar, I; et al.",
       "venue": "Dedikasi Jurnal Pengabdian Kepada Masyarakat",
@@ -144,7 +131,7 @@
       "openAlexId": "W4409845243"
     },
     {
-      "id": "pub-9",
+      "id": "pub-8",
       "title": "Pelatihan teknologi informasi pada kantor kelurahan Barrang Caddi Kepulauan Sangkarrang",
       "authors": "Aini, N; Hasmin, E; Heriadi, H; Samsie, I; Aisa, S; Rasyid, M; et al.",
       "venue": "ABSYARA Jurnal Pengabdian Pada Masyarakat",
@@ -157,7 +144,7 @@
       "openAlexId": "W4385667864"
     },
     {
-      "id": "pub-10",
+      "id": "pub-9",
       "title": "Deteksi Mata di Video Smartphone Menggunakan Mediapipe Python",
       "authors": "Rasyid, M; Mustafa, M; Suradi, A; Rizal, M; Mushaf, M; Arifin, A",
       "venue": "JOINTECS (Journal of Information Technology and Computer Science)",
@@ -170,12 +157,12 @@
       "openAlexId": "W4384038582"
     },
     {
-      "id": "pub-11",
+      "id": "pub-10",
       "title": "Introduction Internet of Things Design for Students in SMKs Darul Ulum Layoa Bantaeng",
       "authors": "Rasyid, M; Rizal, M; Musu, W",
       "venue": "ETHOS (Jurnal Penelitian dan Pengabdian)",
       "year": 2023,
-      "citedByCount": 1,
+      "citedByCount": 2,
       "tags": [
         "IoT"
       ],
@@ -183,7 +170,7 @@
       "openAlexId": "W4390622226"
     },
     {
-      "id": "pub-12",
+      "id": "pub-11",
       "title": "A MACHINE LEARNING APPROACH TO EYE BLINK DETECTION IN LOW-LIGHT VIDEOS",
       "authors": "Rasyid, M; Rizal, M; Musu, W; Hadis, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
@@ -197,7 +184,7 @@
       "openAlexId": "W4385639890"
     },
     {
-      "id": "pub-13",
+      "id": "pub-12",
       "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
       "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
       "venue": "Room of Civil Society Development",
@@ -206,11 +193,11 @@
       "tags": [
         "Research"
       ],
-      "doi": "10.59110/rcsd.v2i2.191",
+      "doi": "10.59110/rcsd.191",
       "openAlexId": "W4385079838"
     },
     {
-      "id": "pub-14",
+      "id": "pub-13",
       "title": "Python Model Predicts Covid-19 Cases since Omicron in Indonesia",
       "authors": "Rasyid, M",
       "venue": "Jurnal CoreIT Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
@@ -223,7 +210,7 @@
       "openAlexId": "W4382315019"
     },
     {
-      "id": "pub-15",
+      "id": "pub-14",
       "title": "Aplikasi Pengolahan Citra: Kombinasi Edge Detection dan LBPH (Local Binary Pattern Histogram) Untuk Pengenalan Daun Herbal",
       "authors": "Rasyid, M; Mustafa, M",
       "venue": "DOUBLECLICK Journal of Computer and Information Technology",
@@ -236,7 +223,7 @@
       "openAlexId": "W4385352711"
     },
     {
-      "id": "pub-16",
+      "id": "pub-15",
       "title": "Perancangan Sistem Absensi Lapangan Berbasis Web Pada PT. Entolu Buana Mandiri",
       "authors": "Imran, ,; Irsal, I; Rasyid, M; Arifin, S",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -249,7 +236,7 @@
       "openAlexId": "W7215716680"
     },
     {
-      "id": "pub-17",
+      "id": "pub-16",
       "title": "Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
       "authors": "Suradi, A; Rasyid, M; Mushaf, M; Rizal, M",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -263,7 +250,7 @@
       "openAlexId": "W7215783593"
     },
     {
-      "id": "pub-18",
+      "id": "pub-17",
       "title": "Sistem Informasi Penyewaan Mobil Berbasis Web Pada CV Relis Jaya Rajasa",
       "authors": "Mushaf, M; Mahersatillah, A; Rasyid, M; Dewi, I",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -276,17 +263,30 @@
       "openAlexId": "W7216237159"
     },
     {
-      "id": "pub-19",
+      "id": "pub-18",
       "title": "Utilization of Telegram application As an Information Media Face Mask Detection Result",
       "authors": "Rasyid, M; Suradi, A; Arifin, A; Rizal, M; Mushaf, M",
       "venue": "SISTEMASI",
       "year": 2023,
-      "citedByCount": 3,
+      "citedByCount": 2,
       "tags": [
         "Machine Learning"
       ],
       "doi": "10.32520/stmsi.v12i1.2264",
       "openAlexId": "W4318706057"
+    },
+    {
+      "id": "pub-19",
+      "title": "Menghitung Akurasi Sistem Deteksi Masker Berdasarkan Arah Pandangan Kepala Objek",
+      "authors": "Rasyid, M; Mar'atuttahirah; Mustafa, M; Suvardi, A",
+      "venue": "CSRID (Computer Science Research and Its Development Journal)",
+      "year": 2022,
+      "citedByCount": 2,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.22303/csrid-.14.3.2022.203-214",
+      "openAlexId": "W4409520085"
     },
     {
       "id": "pub-20",
