@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-10-25T07:19:13.805953+00:00",
+  "lastUpdated": "2026-11-01T08:47:44.192621+00:00",
   "authorId": "A5039859155",
   "stats": {
     "totalCitations": 15,
@@ -53,7 +53,7 @@
       "id": "pub-2",
       "title": "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use",
       "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
-      "venue": "Unpublished / Workshop",
+      "venue": "International Conference on Mobile Computing and Ubiquitous Network (ICMU)",
       "year": 2025,
       "citedByCount": 0,
       "tags": [
