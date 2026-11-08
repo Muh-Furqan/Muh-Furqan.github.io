@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-11-01T08:47:44.192621+00:00",
+  "lastUpdated": "2026-11-08T08:39:13.502727+00:00",
   "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 15,
+    "totalCitations": 27,
     "hIndex": 2,
     "i10Index": 0,
     "totalPapers": 22
@@ -15,17 +15,17 @@
     },
     {
       "year": "2023",
-      "citations": 8,
+      "citations": 11,
       "papers": 13
     },
     {
       "year": "2024",
-      "citations": 0,
+      "citations": 4,
       "papers": 2
     },
     {
       "year": "2025",
-      "citations": 0,
+      "citations": 5,
       "papers": 2
     },
     {
@@ -55,7 +55,7 @@
       "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
       "venue": "International Conference on Mobile Computing and Ubiquitous Network (ICMU)",
       "year": 2025,
-      "citedByCount": 0,
+      "citedByCount": 1,
       "tags": [
         "Research"
       ],
@@ -68,7 +68,7 @@
       "authors": "Syam, N; Arifin, N; Firgiawan, W; Rasyid, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
       "year": 2025,
-      "citedByCount": 0,
+      "citedByCount": 4,
       "tags": [
         "Machine Learning",
         "Pattern Recognition"
@@ -82,7 +82,7 @@
       "authors": "Arifin, N; Insani, C; Milasari, M; Rasyid, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
       "year": 2024,
-      "citedByCount": 0,
+      "citedByCount": 2,
       "tags": [
         "Agriculture"
       ],
@@ -95,7 +95,7 @@
       "authors": "Arifin, N; Mar'atuttahirah; Rusman, J; Rasyid, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
       "year": 2024,
-      "citedByCount": 0,
+      "citedByCount": 2,
       "tags": [
         "Machine Learning",
         "Pattern Recognition"
@@ -162,7 +162,7 @@
       "authors": "Rasyid, M; Rizal, M; Musu, W",
       "venue": "ETHOS (Jurnal Penelitian dan Pengabdian)",
       "year": 2023,
-      "citedByCount": 2,
+      "citedByCount": 1,
       "tags": [
         "IoT"
       ],
@@ -189,7 +189,7 @@
       "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
       "venue": "Room of Civil Society Development",
       "year": 2023,
-      "citedByCount": 0,
+      "citedByCount": 2,
       "tags": [
         "Research"
       ],
@@ -202,7 +202,7 @@
       "authors": "Rasyid, M",
       "venue": "Jurnal CoreIT Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
       "year": 2023,
-      "citedByCount": 1,
+      "citedByCount": 2,
       "tags": [
         "Research"
       ],
@@ -224,6 +224,20 @@
     },
     {
       "id": "pub-15",
+      "title": "Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
+      "authors": "Suradi, A; Rasyid, M; Mushaf, M; Rizal, M",
+      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "Machine Learning",
+        "Pattern Recognition"
+      ],
+      "doi": "10.36774/sisiti.v12i1.1163",
+      "openAlexId": "W7215783593"
+    },
+    {
+      "id": "pub-16",
       "title": "Perancangan Sistem Absensi Lapangan Berbasis Web Pada PT. Entolu Buana Mandiri",
       "authors": "Imran, ,; Irsal, I; Rasyid, M; Arifin, S",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
@@ -234,20 +248,6 @@
       ],
       "doi": "10.36774/sisiti.v12i1.1174",
       "openAlexId": "W7215716680"
-    },
-    {
-      "id": "pub-16",
-      "title": "Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
-      "authors": "Suradi, A; Rasyid, M; Mushaf, M; Rizal, M",
-      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
-      "year": 2023,
-      "citedByCount": 0,
-      "tags": [
-        "Machine Learning",
-        "Pattern Recognition"
-      ],
-      "doi": "10.36774/sisiti.v12i1.1163",
-      "openAlexId": "W7215783593"
     },
     {
       "id": "pub-17",
