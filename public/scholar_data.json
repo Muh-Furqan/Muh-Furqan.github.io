@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-11-08T08:39:13.502727+00:00",
+  "lastUpdated": "2026-11-15T08:52:35.754695+00:00",
   "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 27,
-    "hIndex": 2,
+    "totalCitations": 28,
+    "hIndex": 3,
     "i10Index": 0,
     "totalPapers": 22
   },
@@ -30,7 +30,7 @@
     },
     {
       "year": "2026",
-      "citations": 0,
+      "citations": 1,
       "papers": 1
     }
   ],
@@ -41,7 +41,7 @@
       "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
       "venue": "Sensors and Materials",
       "year": 2026,
-      "citedByCount": 0,
+      "citedByCount": 1,
       "tags": [
         "HCI",
         "Computer Vision"
@@ -82,7 +82,7 @@
       "authors": "Arifin, N; Insani, C; Milasari, M; Rasyid, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
       "year": 2024,
-      "citedByCount": 2,
+      "citedByCount": 1,
       "tags": [
         "Agriculture"
       ],
@@ -95,7 +95,7 @@
       "authors": "Arifin, N; Mar'atuttahirah; Rusman, J; Rasyid, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
       "year": 2024,
-      "citedByCount": 2,
+      "citedByCount": 3,
       "tags": [
         "Machine Learning",
         "Pattern Recognition"
