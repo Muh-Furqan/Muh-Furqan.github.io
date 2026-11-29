@@ -1,21 +1,21 @@
 {
-  "lastUpdated": "2026-11-22T09:25:38.300223+00:00",
+  "lastUpdated": "2026-11-29T09:54:31.328360+00:00",
   "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 79,
+    "totalCitations": 83,
     "hIndex": 5,
-    "i10Index": 1,
+    "i10Index": 3,
     "totalPapers": 22
   },
   "citationChart": [
     {
       "year": "2022",
-      "citations": 32,
+      "citations": 33,
       "papers": 4
     },
     {
       "year": "2023",
-      "citations": 36,
+      "citations": 38,
       "papers": 13
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "year": "2025",
-      "citations": 5,
+      "citations": 6,
       "papers": 2
     },
     {
@@ -68,7 +68,7 @@
       "authors": "Syam, N; Arifin, N; Firgiawan, W; Rasyid, M",
       "venue": "Jurnal Teknik Informatika (Jutif)",
       "year": 2025,
-      "citedByCount": 4,
+      "citedByCount": 5,
       "tags": [
         "Machine Learning",
         "Pattern Recognition"
@@ -109,7 +109,7 @@
       "authors": "Suradi, A; Alam, S; Mushaf, M; Rasyid, M; Djafar, I",
       "venue": "JUKI Jurnal Komputer dan Informatika",
       "year": 2023,
-      "citedByCount": 9,
+      "citedByCount": 10,
       "tags": [
         "Computer Vision",
         "Machine Learning"
@@ -228,7 +228,7 @@
       "authors": "Suradi, A; Rasyid, M; Mushaf, M; Rizal, M",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
       "year": 2023,
-      "citedByCount": 7,
+      "citedByCount": 8,
       "tags": [
         "Machine Learning",
         "Pattern Recognition"
@@ -307,7 +307,7 @@
       "authors": "Rasyid, M; Imran, ,; Mahersatillah, A",
       "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
       "year": 2022,
-      "citedByCount": 9,
+      "citedByCount": 10,
       "tags": [
         "Machine Learning"
       ],
