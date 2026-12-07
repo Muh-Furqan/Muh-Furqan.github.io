@@ -549,7 +549,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Higher Education Methodology", level: "Advanced", description: "PEKERTI Certified by Kemendikbudristek (Higher Education Teaching Methodology, 2022)." },
       { name: "International Peer-Review Service", level: "Advanced", description: "Reviewer for International Journal of Human-Computer Interaction (Taylor & Francis, Q1, IF: 3.4) and PeerJ Computer Science (Q2)." },
       { name: "Cloud & Security Certification", level: "Intermediate", description: "100-Hour Professional Certification in Cloud and Security Network Systems (Kemendikbudristek & Lintasarta)." },
-      { name: "English Proficiency", level: "Advanced", description: "Official ETS TOEIC Score: 700; experienced conducting research seminars and technical teaching in English." }
+      { name: "Academic Research & Teaching in English", level: "Advanced", description: "Authored SCIE and IEEE peer-reviewed papers, defended doctoral dissertation in English, and facilitated graduate research seminars." }
     ]
   }
 ];

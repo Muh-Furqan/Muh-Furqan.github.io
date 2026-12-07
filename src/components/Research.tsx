@@ -4,7 +4,7 @@ export default function Research() {
   const { projects: researchProjects } = usePortfolioData();
 
   return (
-    <section id="research" className="scroll-mt-20 py-12 border-b border-gray-200 dark:border-slate-800 px-6 md:px-12 max-w-4xl mx-auto">
+    <section id="research" className="scroll-mt-20 py-10 md:py-12 px-6 md:px-12 max-w-4xl mx-auto">
       {/* Section Header */}
       <div className="mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
         <h2 className="font-display text-2xl sm:text-3xl font-semibold text-primary dark:text-slate-100">

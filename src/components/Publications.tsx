@@ -138,7 +138,7 @@ export default function Publications() {
   }, [filteredPubs, sortBy]);
 
   return (
-    <section id="publications" className="scroll-mt-20 py-12 border-b border-gray-200 dark:border-slate-800 px-6 md:px-12 max-w-4xl mx-auto">
+    <section id="publications" className="scroll-mt-20 py-10 md:py-12 px-6 md:px-12 max-w-4xl mx-auto">
 
       {/* Section Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">

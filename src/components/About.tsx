@@ -22,7 +22,7 @@ export default function About({ isBioExpandedByDefault: _isBioExpandedByDefault 
   };
 
   return (
-    <section id="about" className="scroll-mt-20 py-10 md:py-12 border-b border-gray-200 dark:border-slate-800 px-6 md:px-12 max-w-4xl mx-auto">
+    <section id="about" className="scroll-mt-20 py-10 md:py-12 px-6 md:px-12 max-w-4xl mx-auto">
       {/* Main Page Title (Book Layout Top Header) */}
       <header className="mb-8 border-b border-gray-200 dark:border-slate-800 pb-6">
         <p className="font-sans text-xs font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">

@@ -47,28 +47,17 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
   }, [isDark]);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Research', href: '#research' },
-    { name: 'Publications', href: '#publications' },
-    { name: 'Expertise', href: '#skills' },
+    { name: 'About', href: '#/about' },
+    { name: 'Research', href: '#/research' },
+    { name: 'Publications', href: '#/publications' },
+    { name: 'Expertise', href: '#/expertise' },
     { name: 'Blog', href: '#/blog' }
   ];
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    if (href.startsWith('#/')) {
-      window.location.hash = href;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    // If currently on #/blog, switch back to main page then scroll
-    if (currentRoute === '#/blog' || currentRoute === '#blog') {
-      window.location.hash = href;
-      setTimeout(() => {
-        const el = document.querySelector(href);
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    }
+    window.location.hash = href;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const sidebarContent = (
@@ -77,14 +66,10 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
         {/* Site Name / Home Link */}
         <div>
           <a
-            href="#about"
+            href="#/about"
             onClick={(e) => {
-              if (currentRoute === '#/blog' || currentRoute === '#blog') {
-                e.preventDefault();
-                handleNavClick('#about');
-              } else {
-                setMobileOpen(false);
-              }
+              e.preventDefault();
+              handleNavClick('#/about');
             }}
             className="font-display text-xl font-bold text-primary dark:text-slate-100 leading-snug block hover:opacity-85 transition-opacity"
           >
@@ -159,19 +144,21 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
         {/* Vertical Navigation */}
         <nav aria-label="Sidebar Navigation" className="border-t border-gray-200 dark:border-slate-800 pt-4 flex flex-col gap-1.5">
           {navLinks.map((link) => {
-            const isBlogActive = link.href === '#/blog' && (currentRoute === '#/blog' || currentRoute === '#blog');
+            const normalizedRoute = currentRoute || '#/about';
+            const isActive =
+              normalizedRoute === link.href ||
+              (link.href === '#/about' && (normalizedRoute === '' || normalizedRoute === '#' || normalizedRoute === '#about')) ||
+              (link.href === '#/expertise' && (normalizedRoute === '#skills' || normalizedRoute === '#/skills'));
             return (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => {
-                  if (link.href.startsWith('#/') || currentRoute === '#/blog' || currentRoute === '#blog') {
-                    e.preventDefault();
-                  }
+                  e.preventDefault();
                   handleNavClick(link.href);
                 }}
                 className={`py-1 text-sm font-sans transition-colors ${
-                  isBlogActive
+                  isActive
                     ? 'text-primary dark:text-sky-400 font-bold underline underline-offset-4'
                     : 'text-gray-700 dark:text-slate-300 hover:text-primary dark:hover:text-white hover:underline underline-offset-4'
                 }`}

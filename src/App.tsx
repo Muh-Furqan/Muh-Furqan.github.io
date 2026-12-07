@@ -30,7 +30,26 @@ export default function App() {
     route === '#/admin' ||
     route === '#admin';
 
-  const isBlogRoute = route === '#/blog' || route === '#blog';
+  const renderPage = () => {
+    switch (route) {
+      case '#/research':
+      case '#research':
+        return <Research />;
+      case '#/publications':
+      case '#publications':
+        return <Publications />;
+      case '#/expertise':
+      case '#expertise':
+      case '#/skills':
+      case '#skills':
+        return <Skills />;
+      case '#/blog':
+      case '#blog':
+        return <BlogPage />;
+      default:
+        return <About isBioExpandedByDefault={false} />;
+    }
+  };
 
   return (
     <PortfolioDataProvider>
@@ -48,16 +67,7 @@ export default function App() {
           {/* Main Reading Column */}
           <div className="lg:pl-72 flex flex-col min-h-screen">
             <main className="flex-grow pt-16 lg:pt-8">
-              {isBlogRoute ? (
-                <BlogPage />
-              ) : (
-                <>
-                  <About isBioExpandedByDefault={false} />
-                  <Research />
-                  <Publications />
-                  <Skills />
-                </>
-              )}
+              {renderPage()}
             </main>
 
             <Footer
