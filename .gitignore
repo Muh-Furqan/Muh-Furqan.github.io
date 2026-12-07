@@ -3,6 +3,7 @@ build/
 dist/
 coverage/
 downloaded_publications/
+PRIVATE_SESSION_HANDOFF.md
 desktop.ini
 .DS_Store
 *.log
