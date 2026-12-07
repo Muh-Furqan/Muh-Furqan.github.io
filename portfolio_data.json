@@ -1,0 +1,229 @@
+{
+  "hero": {
+    "name": "Muhammad Furqan Rasyid, Dr.Eng.",
+    "greeting": "Hi, I'm",
+    "affiliation": "Ph.D. Graduate, Nara Institute of Science and Technology (NAIST), Japan",
+    "title": "Doctor of Engineering | Human-Computer Interaction & Intelligent Systems",
+    "description": "Doctor of Engineering in Information Science (NAIST, Ubiquitous Computing Systems Lab). Specializing in real-time computer vision, cognitive load sensing, and adaptive feedback systems to support digital wellbeing and eye health. Open to academic, postdoctoral, and faculty research positions."
+  },
+  "cvData": {
+    "email": "muhammadfurqan218@gmail.com",
+    "github": "github.com/Muh-Furqan",
+    "location": "Nara, Japan (Available globally)",
+    "role": "Doctor of Engineering (Dr.Eng.) • HCI & Intelligent UI Researcher",
+    "summary": "Doctor of Engineering in Information Science from the Nara Institute of Science and Technology (NAIST), supervised by Prof. Keiichi Yasumoto. Focuses on Human-Computer Interaction, real-time markerless facial and ocular telemetry (MediaPipe, OpenCV, dlib), cognitive workload evaluation (Random Forest, NASA-TLX, SUS), and adaptive feedback interventions. Former University Lecturer (2020–2023) with 15+ supervised undergraduate capstone projects. Published doctoral findings as first author in one SCIE journal paper (Sensors and Materials, 2026) and two peer-reviewed conferences (IEEE ICMU 2025, oral presentation; IPSJ DPSWS 2024), alongside multiple peer-reviewed journal articles."
+  },
+  "biography": {
+    "short": "Hi, I'm Furqan (ムハマド フルカン ラシッド). I am a researcher in Human-Computer Interaction (HCI) and ubiquitous computing, specializing in real-time sensing and context-aware interfaces. I earned my Doctor of Engineering (Dr.Eng.) in Information Science from the Nara Institute of Science and Technology (NAIST), Japan, under the supervision of Prof. Keiichi Yasumoto in the Ubiquitous Computing Systems Laboratory.",
+    "detailed": "My research explores non-intrusive interactive systems combining computer vision, behavioral design, and digital well-being. In my doctoral dissertation, \"A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain,\" I formalized the interaction model to resolve the Usability-Efficacy Paradox, where health interventions driven only by biological signals interrupt active concentration. I built lightweight webcam-based telemetry pipelines and paired them with an adaptive pacing engine that combines randomized exponential backoff and machine-learning task inference to keep spontaneous blink rates healthy without breaking deep focus.",
+    "methodology": "Methodologically, I combine lightweight edge computer vision with rigorous human-subject studies. On the sensing side, I build unobtrusive tracking systems that use standard webcams to capture eye movement and head position in real time on ordinary laptop hardware, with no wearables required. On the evaluation side, I test these systems through controlled laboratory experiments, using standard ergonomic measures to confirm that context-aware interventions reduce user fatigue while keeping productive workflows intact.",
+    "status": "Open to research collaborations and discussions in Human-Computer Interaction, Computer Vision, and Context-Aware Systems.",
+    "profileImage": "./profile.jpg",
+    "whatIDo": [
+      {
+        "title": "HCI & Context-Aware Feedback",
+        "description": "Designing adaptive interaction models to resolve the Usability-Efficacy Paradox. Builds timing methods that deliver timely nudges without causing alert fatigue or habituation."
+      },
+      {
+        "title": "Real-Time Vision & Ocular Telemetry",
+        "description": "Building markerless facial-tracking pipelines that run on ordinary CPUs in real time, combining blink activity and head-pose estimation for robust ocular tracking without wearables or specialized hardware."
+      },
+      {
+        "title": "Cognitive Workload & Ergonomic Evaluation",
+        "description": "Running counterbalanced human-subject lab studies to test system efficacy with standard ergonomic instruments. Combines multi-feature temporal vectors with machine-learning task classification to model mental effort and focus."
+      }
+    ]
+  },
+  "researchProjects": [
+    {
+      "id": "eyewise",
+      "title": "EyeWise: Context-Aware Blink Intervention Framework",
+      "category": "Doctoral Research / System Design",
+      "description": "A comprehensive framework combining markerless ocular tracking, cognitive workload estimation, and adaptive visual nudging to mitigate Digital Eye Strain (DES) and Computer Vision Syndrome (CVS) without wearable sensors.",
+      "highlights": [
+        {
+          "version": "Adaptive Pacing Engine",
+          "description": "60-second sliding-window estimator operating on recommended healthy blink-rate thresholds (15–30 BPM) with randomized exponential backoff to prevent prompt habituation."
+        },
+        {
+          "version": "Cognitive Load Task Classifier",
+          "description": "Random Forest task-context classifier to infer user activity and adapt feedback directness and timing to cognitive workload."
+        },
+        {
+          "version": "Usability & Ergonomic Trials",
+          "description": "Evaluated across three controlled laboratory user studies measuring cognitive workload (NASA-TLX) and usability (SUS), observing a 17.6% descriptive NASA-TLX workload decrease in the final phase; published in Sensors and Materials (SCIE, 2026) & IEEE ICMU 2025."
+        }
+      ]
+    },
+    {
+      "id": "yolo-health-monitoring",
+      "title": "Computer Vision for Public Health & IoT Telemetry",
+      "category": "Funded Research (Principal Investigator)",
+      "description": "Principal Investigator for Dipanegara Foundation Research Grant exploring real-time visual detection models (YOLO, OpenCV, MobileNet) and IoT sensor telemetry for public health and ambient monitoring.",
+      "highlights": [
+        {
+          "version": "Grant PI Award",
+          "description": "Awarded institutional grant from Dipanegara Foundation (2021–2022); delivered 2 first-author peer-reviewed journal publications."
+        },
+        {
+          "version": "Real-Time Detection & IoT",
+          "description": "Developed multi-angle mask detection (YOLOv4 across 0°, 45°, and 90° head viewing angles) and integrated Android / Telegram notification telemetry for ambient health monitoring."
+        }
+      ]
+    },
+    {
+      "id": "systematic-mapping",
+      "title": "Taxonomy of Digital Well-being & Interactive Nudges",
+      "category": "Doctoral Literature Synthesis",
+      "description": "A structured synthesis in the doctoral dissertation examining sensor modalities, intervention invasiveness, and cognitive load integration across interactive digital well-being systems.",
+      "highlights": [
+        {
+          "version": "Intervention Taxonomy",
+          "description": "Categorizes interactive nudges by sensing modality, feedback directness, and context awareness to identify the Usability-Efficacy Paradox."
+        },
+        {
+          "version": "Design Implications",
+          "description": "Informed the closed-loop adaptive pacing and task-context adaptation architecture of EyeWise."
+        }
+      ]
+    }
+  ],
+  "timelineEvents": [
+    {
+      "id": "time-naist-phd",
+      "year": "2023 - 2026",
+      "title": "Doctor of Engineering (Dr.Eng.) in Information Science",
+      "institution": "Nara Institute of Science and Technology (NAIST) | Nara, Japan",
+      "description": "Ubiquitous Computing Systems Laboratory, Graduate School of Science and Technology. Dissertation: 'A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain' (Supervisor: Prof. Keiichi Yasumoto). Conferred: September 25, 2026. Recipient of NAIST Full Doctoral Scholarship.",
+      "iconType": "education"
+    },
+    {
+      "id": "time-naist-ra",
+      "year": "2023 - 2026",
+      "title": "Research Assistant & Teaching Assistant",
+      "institution": "Division of Information Science, NAIST | Nara, Japan",
+      "description": "Developed real-time webcam tracking pipelines (MediaPipe, OpenCV, dlib) on standard CPU hardware, adaptive pacing engines, and Random Forest task-context classifiers. Conducted three controlled human-subject laboratory experiments (NASA-TLX, SUS) and facilitated doctoral research seminars in English.",
+      "iconType": "research"
+    },
+    {
+      "id": "time-lecturer",
+      "year": "2020 - 2023",
+      "title": "University Lecturer",
+      "institution": "Department of Informatics Management, Dipa Makassar University | Indonesia",
+      "description": "Taught Game Interaction Technology (alternative inputs, eye tracking, AR/MR) and Game Programming Practicum (2D/3D state machines, sprite physics). Supervised 15+ undergraduate capstone projects in real-time computer vision and user interfaces. Appointed academic advisor (2021–2022).",
+      "iconType": "teaching"
+    },
+    {
+      "id": "time-grant-pi",
+      "year": "2021 - 2022",
+      "title": "Principal Investigator (Research Grant)",
+      "institution": "Dipanegara Foundation | Makassar, Indonesia",
+      "description": "Led institutional grant project on YOLO visual detection algorithms for public health monitoring. Produced two first-author peer-reviewed journal papers on real-time mask detection and IoT notification integration.",
+      "iconType": "award"
+    },
+    {
+      "id": "time-independent",
+      "year": "2019 - 2020",
+      "title": "Independent Computer Vision Researcher",
+      "institution": "Makassar, Indonesia",
+      "description": "Prototyped facial feature tracking pipelines, head-pose estimation scripts, and lightweight classification models for interactive systems.",
+      "iconType": "research"
+    },
+    {
+      "id": "time-master",
+      "year": "2017 - 2019",
+      "title": "Master of Engineering (M.Eng. / M.T.) in Informatics",
+      "institution": "Hasanuddin University (UNHAS) | Makassar, Indonesia",
+      "description": "Department of Informatics, Graduate School of Engineering. Thesis: 'Early Health Detection for Kindergarten Students at School Using Image Processing Technology' (Supervisor: Prof. Dr. Ir. Zahir Zainuddin, M.Sc.). Conferred: May 2019.",
+      "iconType": "education"
+    },
+    {
+      "id": "time-bachelor",
+      "year": "2012 - 2016",
+      "title": "Bachelor of Computer Science (B.C.S. / S.Kom.) — Cum Laude",
+      "institution": "Dipa Makassar University (formerly STMIK Dipanegara) | Indonesia",
+      "description": "Information Systems Program. Graduated Cum Laude; awarded Best Student Award (Ranked 3rd Outstanding Graduate, Information Systems). Thesis on profile matching algorithms for automated scoring.",
+      "iconType": "education"
+    }
+  ],
+  "skillCategories": [
+    {
+      "id": "hci-vision",
+      "title": "Computer Vision & Interaction",
+      "skills": [
+        {
+          "name": "Markerless Facial & Eye Telemetry",
+          "level": "Advanced",
+          "description": "MediaPipe, dlib, facial landmark tracking, Eye Aspect Ratio (EAR), and ocular feature measurement."
+        },
+        {
+          "name": "3D Head-Pose Estimation",
+          "level": "Advanced",
+          "description": "Robust tracking across non-frontal angles, head tilt, and low-illumination environments."
+        },
+        {
+          "name": "Adaptive Intervention Pacing",
+          "level": "Advanced",
+          "description": "Randomized exponential backoff and recommended healthy blink-rate threshold estimators (15–30 BPM) to prevent prompt habituation."
+        },
+        {
+          "name": "Human-Subject User Studies",
+          "level": "Advanced",
+          "description": "Cognitive workload quantification (NASA-TLX), System Usability Scale (SUS), and non-parametric stats."
+        }
+      ]
+    },
+    {
+      "id": "programming-telemetry",
+      "title": "Programming, Hardware & Telemetry",
+      "skills": [
+        {
+          "name": "Python Ecosystem",
+          "level": "Advanced",
+          "description": "OpenCV, MediaPipe, NumPy, scikit-learn, PyQt, PyTorch for edge ML and real-time processing."
+        },
+        {
+          "name": "Game Interaction & Unity 3D",
+          "level": "Advanced",
+          "description": "C# telemetry routing, alternative input integration (eye tracking, AR/MR), Construct 2, Greenfoot."
+        },
+        {
+          "name": "Analog–Digital Hardware Fusion",
+          "level": "Intermediate",
+          "description": "ESP32/ESP8266 microcontrollers, I2C sensor interfacing, and low-latency JSON over MQTT / Serial."
+        },
+        {
+          "name": "Modern Web & Dashboards",
+          "level": "Intermediate",
+          "description": "React 19, TypeScript, Tailwind CSS, Recharts for experiment testbeds and visualization portals."
+        }
+      ]
+    },
+    {
+      "id": "teaching-professional",
+      "title": "Teaching, Peer-Review & Certification",
+      "skills": [
+        {
+          "name": "Higher Education Methodology",
+          "level": "Advanced",
+          "description": "PEKERTI Certified by Kemendikbudristek (Higher Education Teaching Methodology, 2022)."
+        },
+        {
+          "name": "International Peer-Review Service",
+          "level": "Advanced",
+          "description": "Reviewer for International Journal of Human-Computer Interaction (Taylor & Francis, Q1, IF: 3.4) and PeerJ Computer Science (Q2)."
+        },
+        {
+          "name": "Cloud & Security Certification",
+          "level": "Intermediate",
+          "description": "100-Hour Professional Certification in Cloud and Security Network Systems (Kemendikbudristek & Lintasarta)."
+        },
+        {
+          "name": "English Proficiency",
+          "level": "Advanced",
+          "description": "Official ETS TOEIC Score: 700; experienced conducting research seminars and technical teaching in English."
+        }
+      ]
+    }
+  ]
+}
