@@ -22,6 +22,15 @@ interface SidebarProps {
 export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: SidebarProps) {
   const { hero, biography, cvData } = usePortfolioData();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg'>(() => {
+    try {
+      const saved = localStorage.getItem('font_size');
+      if (saved === 'sm' || saved === 'md' || saved === 'lg') return saved;
+    } catch {
+      // ignore
+    }
+    return 'md';
+  });
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('theme');
@@ -31,6 +40,16 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
       return false;
     }
   });
+
+  useEffect(() => {
+    const pxMap = { sm: '15px', md: '17px', lg: '19px' };
+    document.documentElement.style.fontSize = pxMap[fontSize];
+    try {
+      localStorage.setItem('font_size', fontSize);
+    } catch {
+      // ignore
+    }
+  }, [fontSize]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -199,13 +218,41 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
 
   return (
     <>
-      {/* Top-Right Floating Theme Toggle (Desktop & Mobile) */}
+      {/* Top-Right Floating Controls: Font Size + Theme Toggle */}
       <div className="fixed top-3.5 right-4 z-50 flex items-center gap-2">
+        <div
+          role="group"
+          aria-label="Font size"
+          className="flex items-center border border-gray-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 backdrop-blur text-xs font-sans divide-x divide-gray-200 dark:divide-slate-700"
+        >
+          {(
+            [
+              { id: 'sm', label: 'A-' },
+              { id: 'md', label: 'A' },
+              { id: 'lg', label: 'A+' }
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              onClick={() => setFontSize(opt.id)}
+              aria-label={`Set font size ${opt.id}`}
+              title={`Font size: ${opt.id === 'sm' ? 'Compact' : opt.id === 'md' ? 'Default' : 'Large'}`}
+              className={`px-2 py-1.5 transition-colors cursor-pointer ${
+                fontSize === opt.id
+                  ? 'text-primary dark:text-sky-400 font-bold underline underline-offset-4'
+                  : 'text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-white'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
         <button
           onClick={() => setIsDark(!isDark)}
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           title={isDark ? 'Light mode' : 'Dark mode'}
-          className="p-2 rounded-md border border-gray-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 backdrop-blur text-gray-700 dark:text-slate-200 hover:text-primary dark:hover:text-sky-300 shadow-xs transition-colors cursor-pointer"
+          className="p-2 border border-gray-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 backdrop-blur text-gray-700 dark:text-slate-200 hover:text-primary dark:hover:text-sky-300 transition-colors cursor-pointer"
         >
           {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
@@ -220,7 +267,7 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
         >
           <Menu className="w-5 h-5" />
         </button>
-        <span className="font-display text-base font-semibold text-primary dark:text-slate-100 truncate pr-12">
+        <span className="font-display text-base font-semibold text-primary dark:text-slate-100 truncate pr-36">
           {hero?.name || 'Muhammad Furqan Rasyid, Dr.Eng.'}
         </span>
       </header>
