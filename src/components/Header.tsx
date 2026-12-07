@@ -24,7 +24,8 @@ export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
     { name: 'About', href: '#about' },
     { name: 'Research', href: '#research' },
     { name: 'Publications', href: '#publications' },
-    { name: 'Skills', href: '#skills' }
+    { name: 'Skills', href: '#skills' },
+    { name: 'Blog', href: '#/blog' }
   ];
 
   return (

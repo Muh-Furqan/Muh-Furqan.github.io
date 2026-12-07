@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import CVModal from './components/CVModal';
 import ContactModal from './components/ContactModal';
 import AdminPage from './components/AdminPage';
+import BlogPage from './components/BlogPage';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
 
 export default function App() {
@@ -39,6 +40,8 @@ export default function App() {
     route === '#/admin' ||
     route === '#admin';
 
+  const isBlogRoute = route === '#/blog' || route === '#blog';
+
   return (
     <PortfolioDataProvider>
       {isAdminRoute ? (
@@ -53,20 +56,26 @@ export default function App() {
 
           {/* Main Content Area */}
           <main className="relative">
-            {/* Hero Banner Section */}
-            <Hero onReadBio={handleReadBio} />
+            {isBlogRoute ? (
+              <BlogPage />
+            ) : (
+              <>
+                {/* Hero Banner Section */}
+                <Hero onReadBio={handleReadBio} />
 
-            {/* Biography / About Section */}
-            <About isBioExpandedByDefault={isBioExpanded} />
+                {/* Biography / About Section */}
+                <About isBioExpandedByDefault={isBioExpanded} />
 
-            {/* Research Framework & Interactive Simulation */}
-            <Research />
+                {/* Research Projects */}
+                <Research />
 
-            {/* Scientific literature & Citations graphs */}
-            <Publications />
+                {/* Scientific literature & Citations graphs */}
+                <Publications />
 
-            {/* Expertise categorizations */}
-            <Skills />
+                {/* Expertise categorizations */}
+                <Skills />
+              </>
+            )}
           </main>
 
           {/* Footer information bar */}
