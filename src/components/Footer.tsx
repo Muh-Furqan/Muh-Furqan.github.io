@@ -10,7 +10,7 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
   const { hero } = usePortfolioData();
 
   return (
-    <footer className="bg-gray-50 border-t border-gray-100 w-full py-10 px-6 md:px-16 mt-20 select-none">
+    <footer className="bg-[#f6f5f2] border-t border-gray-200 w-full py-10 px-6 md:px-16 mt-20 select-none">
       <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         
         {/* Left Credit Info */}

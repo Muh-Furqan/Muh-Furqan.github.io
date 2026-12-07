@@ -34,7 +34,7 @@ export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
         id="navbar"
         className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100 py-3'
+            ? 'bg-[#fcfcfb]/95 backdrop-blur-md border-b border-gray-200/80 py-3'
             : 'bg-transparent py-5'
         }`}
       >

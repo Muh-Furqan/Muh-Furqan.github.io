@@ -47,7 +47,7 @@ export default function App() {
       {isAdminRoute ? (
         <AdminPage />
       ) : (
-        <div className="min-h-screen bg-[#f7fafc] text-[#181c1e] antialiased">
+        <div className="min-h-screen bg-[#fcfcfb] text-[#1f2937] antialiased">
           {/* Top Navigation Bar */}
           <Header 
             onOpenCV={() => setIsCVOpen(true)} 
