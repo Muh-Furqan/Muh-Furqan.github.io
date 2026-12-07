@@ -1,9 +1,9 @@
 import { ResearchProject, Publication, TimelineEvent, SkillCategory } from './types';
 
 export const biography = {
-  short: "Hi, I'm Furqan (ムハマド フルカン ラシッド). I am a researcher in Human-Computer Interaction (HCI) and intelligent user interfaces. I earned my Doctor of Engineering (Dr.Eng.) in Information Science from the Nara Institute of Science and Technology (NAIST), Japan, under the supervision of Prof. Keiichi Yasumoto.",
-  detailed: "My research sits at the intersection of real-time computer vision, behavioral design, and digital health. In my doctoral dissertation, 'A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain,' I designed and evaluated camera-based ocular telemetry pipelines and adaptive pacing engines with randomized exponential backoff and cognitive workload sensing to resolve the Usability-Efficacy Paradox during extended screen use.",
-  methodology: "I combine rigorous controlled human-subject evaluations (NASA-TLX, System Usability Scale, non-parametric statistical testing) with lightweight edge vision models and analog-digital hardware fusion (ESP32 microcontrollers, MQTT, Serial telemetry) to create context-aware interventions that care for users without disrupting productive workflows.",
+  short: "Hi, I'm Furqan (ムハマド フルカン ラシッド). I am a researcher in Human-Computer Interaction (HCI) and ubiquitous computing, working on real-time sensing and context-aware interfaces. I earned my Doctor of Engineering (Dr.Eng.) in Information Science from the Nara Institute of Science and Technology (NAIST), Japan, under the supervision of Prof. Keiichi Yasumoto in the Ubiquitous Computing Systems Laboratory.",
+  detailed: "My research explores non-intrusive interactive systems combining computer vision, behavioral design, and digital well-being. In my doctoral dissertation, \"A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain,\" I formalized an interaction model to address the Usability-Efficacy Paradox, where reminders driven only by physiological signals interrupt active concentration. I developed webcam-based telemetry pipelines and paired them with an adaptive pacing engine combining randomized exponential backoff and machine-learning task inference to support healthy blink rates without disrupting focus.",
+  methodology: "Methodologically, I combine lightweight computer vision with controlled human-subject studies. On the sensing side, I build unobtrusive tracking pipelines that use standard webcams to monitor blink behavior and head pose in real time on standard laptop hardware without wearables. On the evaluation side, I test these prototypes in laboratory experiments using standard workload and usability instruments (NASA-TLX, SUS) to evaluate how adaptive timing affects cognitive burden and workflow.",
   status: "Open to research collaborations and discussions in Human-Computer Interaction, Computer Vision, and Context-Aware Systems.",
   whatIDo: [
     {
@@ -44,17 +44,17 @@ export const researchProjects: ResearchProject[] = [
   },
   {
     id: "yolo-health-monitoring",
-    title: "Computer Vision for Public Health & IoT Telemetry",
+    title: "Computer Vision for Public Health Monitoring",
     category: "Funded Research (Principal Investigator)",
-    description: "Principal Investigator for Dipanegara Foundation Research Grant exploring real-time visual detection models (YOLO, OpenCV, MobileNet) and IoT sensor telemetry for public health and ambient monitoring.",
+    description: "Principal Investigator for a Dipanegara Foundation Research Grant exploring real-time mask detection (YOLOv4, OpenCV) and Telegram-based notification workflows for public health monitoring.",
     highlights: [
       {
         version: "Grant PI Award",
         description: "Awarded institutional grant from Dipanegara Foundation (2021–2022); delivered 2 first-author peer-reviewed journal publications."
       },
       {
-        version: "Real-Time Detection & IoT",
-        description: "Developed multi-angle mask detection (YOLOv4 across 0°, 45°, and 90° head viewing angles) and integrated Android / Telegram notification telemetry for ambient health monitoring."
+        version: "Multi-Angle Detection & Alerts",
+        description: "Developed multi-angle mask detection (YOLOv4 across 0°, 45°, and 90° head viewing angles) and integrated automated Telegram notifications."
       }
     ]
   },
@@ -527,7 +527,7 @@ export const skillCategories: SkillCategory[] = [
     title: "Computer Vision & Interaction",
     skills: [
       { name: "Markerless Facial & Eye Telemetry", level: "Advanced", description: "MediaPipe, dlib, facial landmark tracking, Eye Aspect Ratio (EAR), and ocular feature measurement." },
-      { name: "3D Head-Pose Estimation", level: "Advanced", description: "Robust tracking across non-frontal angles, head tilt, and low-illumination environments." },
+      { name: "3D Head-Pose Estimation", level: "Advanced", description: "Head-pose tracking across non-frontal viewing angles and varying lighting conditions." },
       { name: "Adaptive Intervention Pacing", level: "Advanced", description: "Randomized exponential backoff and recommended healthy blink-rate threshold estimators (15–30 BPM) to prevent prompt habituation." },
       { name: "Human-Subject User Studies", level: "Advanced", description: "Cognitive workload quantification (NASA-TLX), System Usability Scale (SUS), and non-parametric stats." }
     ]

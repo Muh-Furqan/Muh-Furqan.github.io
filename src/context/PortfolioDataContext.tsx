@@ -24,7 +24,7 @@ const defaultHeroData: HeroData = {
   greeting: "Hi, I'm",
   affiliation: "Ph.D. Graduate, Nara Institute of Science and Technology (NAIST), Japan",
   title: "Doctor of Engineering | Human-Computer Interaction & Intelligent Systems",
-  description: "Doctor of Engineering in Information Science (NAIST, Ubiquitous Computing Systems Lab). Specializing in real-time computer vision, cognitive load sensing, and adaptive feedback systems to support digital wellbeing and eye health. Open to academic, postdoctoral, and faculty research positions."
+  description: "Doctor of Engineering in Information Science (NAIST, Ubiquitous Computing Systems Lab). Focusing on real-time computer vision, cognitive workload evaluation, and adaptive feedback systems for digital well-being."
 };
 
 const defaultCVData: CVData = {

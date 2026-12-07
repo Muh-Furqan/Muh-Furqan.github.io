@@ -141,10 +141,10 @@ export default function Publications() {
     <section id="publications" className="scroll-mt-20 py-10 md:py-12 px-6 md:px-12 max-w-4xl mx-auto">
 
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
+      <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
         <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-primary dark:text-slate-100">Publications</h2>
-          <p className="font-sans text-xs text-gray-500 dark:text-slate-400 uppercase tracking-wider font-medium mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-primary dark:text-slate-100 leading-tight">Publications</h1>
+          <p className="font-sans text-sm text-gray-600 dark:text-slate-400 mt-1.5">
             Journal Articles &amp; Conference Proceedings
           </p>
         </div>
@@ -160,7 +160,7 @@ export default function Publications() {
             Google Scholar <ExternalLink className="w-3 h-3" />
           </a>
         </div>
-      </div>
+      </header>
 
       {/* Citation Summary & Chart (Clean Borderless Academic Style) */}
       <div className="border-b border-gray-200 dark:border-slate-800 pb-6 mb-6 space-y-4">

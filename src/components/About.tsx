@@ -23,22 +23,22 @@ export default function About({ isBioExpandedByDefault: _isBioExpandedByDefault 
 
   return (
     <section id="about" className="scroll-mt-20 py-10 md:py-12 px-6 md:px-12 max-w-4xl mx-auto">
-      {/* Main Page Title (Book Layout Top Header) */}
-      <header className="mb-8 border-b border-gray-200 dark:border-slate-800 pb-6">
-        <p className="font-sans text-xs font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+      {/* Main Page Title (Consistent Across All Pages) */}
+      <header className="mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
+        <p className="font-sans text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-1">
           {hero?.affiliation || 'Ph.D. Graduate, Nara Institute of Science and Technology (NAIST), Japan'}
         </p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-primary dark:text-slate-100 leading-tight">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-primary dark:text-slate-100 leading-tight">
           {hero?.name || 'Muhammad Furqan Rasyid, Dr.Eng.'}
         </h1>
-        <p className="font-sans text-base text-gray-600 dark:text-slate-300 mt-1.5">
+        <p className="font-sans text-sm text-gray-600 dark:text-slate-400 mt-1.5">
           Human-Computer Interaction, Computer Vision &amp; Context-Aware Systems
         </p>
       </header>
 
       <div className="flex flex-col gap-8">
-        <div className="space-y-4 text-gray-700 dark:text-slate-300 font-sans text-base leading-relaxed">
-          <p className="font-medium text-gray-900 dark:text-slate-100 text-lg leading-relaxed">
+        <div className="space-y-4 text-gray-700 dark:text-slate-300 font-sans text-sm leading-relaxed">
+          <p className="font-medium text-gray-900 dark:text-slate-100">
             {biography.short}
           </p>
           <p>{biography.detailed}</p>

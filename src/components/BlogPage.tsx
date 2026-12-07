@@ -34,11 +34,11 @@ export default function BlogPage() {
         Back to Portfolio
       </button>
 
-      <header className="border-b border-gray-200 dark:border-slate-800 pb-6 mb-8">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-primary dark:text-slate-100">
+      <header className="mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-primary dark:text-slate-100 leading-tight">
           Blog &amp; Academic Notes
         </h1>
-        <p className="font-sans text-sm text-gray-600 dark:text-slate-400 mt-2">
+        <p className="font-sans text-sm text-gray-600 dark:text-slate-400 mt-1.5">
           Field notes on conferences, research activities, and academic experiences.
         </p>
       </header>
