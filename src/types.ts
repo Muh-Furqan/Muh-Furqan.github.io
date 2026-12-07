@@ -1,3 +1,19 @@
+export interface HeroData {
+  name?: string;
+  greeting?: string;
+  affiliation: string;
+  title: string;
+  description: string;
+}
+
+export interface CVData {
+  email: string;
+  github: string;
+  location: string;
+  role: string;
+  summary: string;
+}
+
 export interface ResearchProject {
   id: string;
   title: string;
@@ -19,6 +35,7 @@ export interface Publication {
   abstract?: string;
   bibtex?: string;
   doi?: string;
+  citedByCount?: number;
 }
 
 export interface TimelineEvent {
@@ -38,6 +55,31 @@ export interface SkillCategory {
     level: 'Advanced' | 'Intermediate' | 'Familiar';
     description: string;
   }[];
+}
+
+export interface Biography {
+  short: string;
+  detailed: string;
+  methodology: string;
+  status: string;
+  profileImage?: string;
+  whatIDo: {
+    title: string;
+    description: string;
+  }[];
+}
+
+export interface ScholarStats {
+  totalCitations: number;
+  hIndex: number;
+  i10Index: number;
+  totalPapers: number;
+}
+
+export interface CitationPoint {
+  year: string;
+  citations: number;
+  papers: number;
 }
 
 export interface Message {

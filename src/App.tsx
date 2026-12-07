@@ -1,65 +1,91 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
+import Research from './components/Research';
 import Publications from './components/Publications';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
 import CVModal from './components/CVModal';
 import ContactModal from './components/ContactModal';
+import AdminPage from './components/AdminPage';
+import { PortfolioDataProvider } from './context/PortfolioDataContext';
 
 export default function App() {
   const [isCVOpen, setIsCVOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isBioExpanded, setIsBioExpanded] = useState(false);
+  const [route, setRoute] = useState(window.location.hash);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setRoute(window.location.hash);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const handleReadBio = () => {
     setIsBioExpanded(true);
-    // Smooth scroll to About section
     const aboutSection = document.getElementById('about');
     if (aboutSection) {
       aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
+  const isAdminRoute =
+    route === '#/furqan-secret-portal' ||
+    route === '#furqan-secret-portal' ||
+    route === '#/admin' ||
+    route === '#admin';
+
   return (
-    <div className="min-h-screen bg-[#f7fafc] text-[#181c1e] antialiased">
-      {/* Top Navigation Bar */}
-      <Header 
-        onOpenCV={() => setIsCVOpen(true)} 
-        onOpenContact={() => setIsContactOpen(true)} 
-      />
+    <PortfolioDataProvider>
+      {isAdminRoute ? (
+        <AdminPage />
+      ) : (
+        <div className="min-h-screen bg-[#f7fafc] text-[#181c1e] antialiased">
+          {/* Top Navigation Bar */}
+          <Header 
+            onOpenCV={() => setIsCVOpen(true)} 
+            onOpenContact={() => setIsContactOpen(true)}
+          />
 
-      {/* Main Content Area */}
-      <main className="relative">
-        {/* Hero Banner Section */}
-        <Hero onReadBio={handleReadBio} />
+          {/* Main Content Area */}
+          <main className="relative">
+            {/* Hero Banner Section */}
+            <Hero onReadBio={handleReadBio} />
 
-        {/* Biography / About Section */}
-        <About isBioExpandedByDefault={isBioExpanded} />
+            {/* Biography / About Section */}
+            <About isBioExpandedByDefault={isBioExpanded} />
 
-        {/* Scientific literature & Citations graphs */}
-        <Publications />
+            {/* Research Framework & Interactive Simulation */}
+            <Research />
 
-        {/* Expertise categorizations */}
-        <Skills />
-      </main>
+            {/* Scientific literature & Citations graphs */}
+            <Publications />
 
-      {/* Footer information bar */}
-      <Footer 
-        onOpenCV={() => setIsCVOpen(true)} 
-        onOpenContact={() => setIsContactOpen(true)} 
-      />
+            {/* Expertise categorizations */}
+            <Skills />
+          </main>
 
-      {/* Floating Interactive modals */}
-      <CVModal 
-        isOpen={isCVOpen} 
-        onClose={() => setIsCVOpen(false)} 
-      />
-      <ContactModal 
-        isOpen={isContactOpen} 
-        onClose={() => setIsContactOpen(false)} 
-      />
-    </div>
+          {/* Footer information bar */}
+          <Footer 
+            onOpenCV={() => setIsCVOpen(true)} 
+            onOpenContact={() => setIsContactOpen(true)} 
+          />
+
+          {/* Floating Interactive Modals */}
+          <CVModal 
+            isOpen={isCVOpen} 
+            onClose={() => setIsCVOpen(false)} 
+          />
+          <ContactModal 
+            isOpen={isContactOpen} 
+            onClose={() => setIsContactOpen(false)} 
+          />
+        </div>
+      )}
+    </PortfolioDataProvider>
   );
 }

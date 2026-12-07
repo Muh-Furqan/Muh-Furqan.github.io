@@ -8,10 +8,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "sync:pubs": "python3 scripts/sync_and_download_new_publications.py"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
+    "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
     "dotenv": "^17.2.3",

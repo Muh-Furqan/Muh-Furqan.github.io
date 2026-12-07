@@ -1,22 +1,22 @@
 import { ResearchProject, Publication, TimelineEvent, SkillCategory } from './types';
 
 export const biography = {
-  short: "Hi, I'm Furqan. I am a researcher specializing in Human-Computer Interaction (HCI) and intelligent user interfaces. Currently, I am pursuing my PhD in Information Sciences at the Nara Institute of Science and Technology (NAIST) in Japan.",
-  detailed: "My work sits at the intersection of technology, behavioral design, and digital health. I focus on developing context-aware adaptive systems—such as EyeWise—designed to monitor user behavior and provide real-time, non-intrusive feedback to support digital wellbeing and eye health during screen use.",
-  methodology: "Driven by a passion for creating technology that cares for its users, I aim to bridge the gap between complex data and intuitive, human-centric solutions.",
-  status: "",
+  short: "Hi, I'm Furqan (ムハマド フルカン ラシッド). I am a researcher in Human-Computer Interaction (HCI) and intelligent user interfaces. I earned my Doctor of Engineering (Dr.Eng.) in Information Science from the Nara Institute of Science and Technology (NAIST), Japan, under the supervision of Prof. Keiichi Yasumoto.",
+  detailed: "My research sits at the intersection of real-time computer vision, behavioral design, and digital health. In my doctoral dissertation, 'A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain,' I designed and evaluated camera-based ocular telemetry pipelines and adaptive pacing engines with randomized exponential backoff and cognitive workload sensing to resolve the Usability-Efficacy Paradox during extended screen use.",
+  methodology: "I combine rigorous controlled human-subject evaluations (NASA-TLX, System Usability Scale, non-parametric statistical testing) with lightweight edge vision models and analog-digital hardware fusion (ESP32 microcontrollers, MQTT, Serial telemetry) to create context-aware interventions that care for users without disrupting productive workflows.",
+  status: "Open to research collaborations and discussions in Human-Computer Interaction, Computer Vision, and Context-Aware Systems.",
   whatIDo: [
     {
-      title: "HCI & System Design",
-      description: "Designing and evaluation of adaptive feedback systems that fit naturally into daily workflows."
+      title: "HCI & Context-Aware Feedback",
+      description: "Engineering adaptive pacing engines with sliding-window estimators and randomized exponential backoff to mitigate alert fatigue and habituation."
     },
     {
-      title: "User-Centered Research",
-      description: "Conducting systematic mapping, rigorous user studies, and analyzing cognitive load to optimize human-technology interaction."
+      title: "Real-Time Vision & Eye Telemetry",
+      description: "Developing markerless facial landmark pipelines (MediaPipe, Dlib, OpenCV) using Eye Aspect Ratio (EAR) and 3D head-pose under challenging lighting."
     },
     {
-      title: "Digital Wellbeing",
-      description: "Building smart, sensor-based interventions that protect health without disrupting productivity."
+      title: "Cognitive Load & User Studies",
+      description: "Conducting rigorous controlled laboratory user studies quantifying cognitive workload (NASA-TLX) and usability (SUS) with machine learning task classification."
     }
   ]
 };
@@ -24,39 +24,77 @@ export const biography = {
 export const researchProjects: ResearchProject[] = [
   {
     id: "eyewise",
-    title: "EyeWise Systems",
-    category: "System Design",
-    description: "A suite of intelligent software and hardware systems designed to monitor, analyze, and unobtrusively improve user blinking behavior during computer usage, thereby mitigating the symptoms of digital eye strain.",
+    title: "EyeWise: Context-Aware Blink Intervention Framework",
+    category: "Doctoral Research / System Design",
+    description: "A comprehensive framework combining markerless ocular tracking, cognitive workload estimation, and adaptive visual nudging to mitigate Digital Eye Strain (DES) and Computer Vision Syndrome (CVS) without wearable sensors.",
     highlights: [
       {
-        version: "EyeWise 1.1",
-        description: "Implements adaptive blink feedback mechanisms (such as subtle, brief adjustments in screen contrast or luminance) to encourage healthy blinking patterns without interrupting active workflow."
+        version: "Adaptive Pacing Engine",
+        description: "60-second sliding-window estimator operating on recommended healthy blink-rate thresholds (15–30 BPM) with randomized exponential backoff to prevent prompt habituation."
       },
       {
-        version: "EyeWise 2.0",
-        description: "Integrates context-aware machine learning models to track real-time cognitive load (via pupil size, facial expression analysis, and keyboard dynamics), adjusting intervention timing and frequency based on task intensity."
+        version: "Cognitive Load Task Classifier",
+        description: "Random Forest task-context classifier to infer user activity and adapt feedback directness and timing to cognitive workload."
+      },
+      {
+        version: "Usability & Ergonomic Trials",
+        description: "Evaluated across three controlled laboratory user studies measuring cognitive workload (NASA-TLX) and usability (SUS), observing a 17.6% descriptive NASA-TLX workload decrease in the final phase; published in Sensors and Materials (SCIE, 2026) & IEEE ICMU 2025."
+      }
+    ]
+  },
+  {
+    id: "yolo-health-monitoring",
+    title: "Computer Vision for Public Health & IoT Telemetry",
+    category: "Funded Research (Principal Investigator)",
+    description: "Principal Investigator for Dipanegara Foundation Research Grant exploring real-time visual detection models (YOLO, OpenCV, MobileNet) and IoT sensor telemetry for public health and ambient monitoring.",
+    highlights: [
+      {
+        version: "Grant PI Award",
+        description: "Awarded institutional grant from Dipanegara Foundation (2021–2022); delivered 2 first-author peer-reviewed journal publications."
+      },
+      {
+        version: "Real-Time Detection & IoT",
+        description: "Developed multi-angle mask detection (YOLOv4 across 0°, 45°, and 90° head viewing angles) and integrated Android / Telegram notification telemetry for ambient health monitoring."
       }
     ]
   },
   {
     id: "systematic-mapping",
-    title: "Systematic Mapping",
-    category: "Methodology",
-    description: "A comprehensive systematic literature review mapping the landscape of sensor-based interventions and systems for digital eye strain and computer vision syndrome, covering over a decade of scientific progress.",
+    title: "Taxonomy of Digital Well-being & Interactive Nudges",
+    category: "Doctoral Literature Synthesis",
+    description: "A structured synthesis in the doctoral dissertation examining sensor modalities, intervention invasiveness, and cognitive load integration across interactive digital well-being systems.",
     highlights: [
       {
-        version: "Framework: D x CL",
-        description: "Proposed a novel multi-dimensional taxonomy classifying interventions along with Device modalities (D) and Cognitive Load parameters (CL) to guide future system developers."
+        version: "Intervention Taxonomy",
+        description: "Categorizes interactive nudges by sensing modality, feedback directness, and context awareness to identify the Usability-Efficacy Paradox."
       },
       {
-        version: "Scope: 36 Interventions",
-        description: "Analyzed 36 state-of-the-art systems to evaluate sensor reliability, intervention invasiveness, and the overall clinical and psychological impact on users."
+        version: "Design Implications",
+        description: "Informed the closed-loop adaptive pacing and task-context adaptation architecture of EyeWise."
       }
     ]
   }
 ];
 
 export const publications: Publication[] = [
+  {
+    id: "pub-sam-2026",
+    title: "Context-Aware Adaptive Blink Monitoring and Feedback for Supporting Healthy Blinking During Screen Use",
+    authors: "Muhammad Furqan Rasyid, Tomokazu Matsui, Yuki Matsuda, Hirohiko Suwa, Keiichi Yasumoto",
+    venue: "Sensors and Materials, Vol. 38, No. 8, pp. 5051–5070",
+    year: 2026,
+    tags: ["HCI", "Eye Tracking", "Digital Wellbeing", "Adaptive Systems"],
+    bibtex: `@article{rasyid2026context,
+  title={Context-Aware Adaptive Blink Monitoring and Feedback for Supporting Healthy Blinking During Screen Use},
+  author={Rasyid, Muhammad Furqan and Matsui, Tomokazu and Matsuda, Yuki and Suwa, Hirohiko and Yasumoto, Keiichi},
+  journal={Sensors and Materials},
+  volume={38},
+  number={8},
+  pages={5051--5070},
+  year={2026},
+  doi={10.18494/SAM6137}
+}`
+  },
   {
     id: "pub-1",
     title: "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use",
@@ -426,51 +464,92 @@ export const publications: Publication[] = [
 
 export const timelineEvents: TimelineEvent[] = [
   {
-    id: "time-1",
-    year: "2023 - Present",
-    title: "Ph.D. in Information Sciences",
+    id: "time-naist-phd",
+    year: "2023 - 2026",
+    title: "Doctor of Engineering (Dr.Eng.) in Information Science",
     institution: "Nara Institute of Science and Technology (NAIST) | Nara, Japan",
-    description: "Focus: Human-Computer Interaction (HCI) and Digital Wellbeing. Developing context-aware adaptive feedback systems (such as EyeWise) to support eye health and healthy blinking habits during screen use.",
+    description: "Ubiquitous Computing Systems Laboratory, Graduate School of Science and Technology. Dissertation: 'A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain' (Supervisor: Prof. Keiichi Yasumoto). Conferred: September 25, 2026. Recipient of NAIST Full Doctoral Scholarship.",
     iconType: "education"
   },
   {
-    id: "time-2",
-    year: "Completed",
-    title: "Master's Degree",
-    institution: "Hasanuddin University | Makassar, Indonesia",
-    description: "Advanced coursework and research foundations in computing and system analysis. Developed the analytical and technical skill sets that paved the way for advanced doctoral research.",
+    id: "time-naist-ra",
+    year: "2023 - 2026",
+    title: "Research Assistant & Teaching Assistant",
+    institution: "Division of Information Science, NAIST | Nara, Japan",
+    description: "Developed real-time webcam tracking pipelines (MediaPipe, OpenCV, dlib) on standard CPU hardware, adaptive pacing engines, and Random Forest task-context classifiers. Conducted three controlled human-subject laboratory experiments (NASA-TLX, SUS) and facilitated doctoral research seminars in English.",
+    iconType: "research"
+  },
+  {
+    id: "time-lecturer",
+    year: "2020 - 2023",
+    title: "University Lecturer",
+    institution: "Department of Informatics Management, Dipa Makassar University | Indonesia",
+    description: "Taught Game Interaction Technology (alternative inputs, eye tracking, AR/MR) and Game Programming Practicum (2D/3D state machines, sprite physics). Supervised 15+ undergraduate capstone projects in real-time computer vision and user interfaces. Appointed academic advisor (2021–2022).",
+    iconType: "teaching"
+  },
+  {
+    id: "time-grant-pi",
+    year: "2021 - 2022",
+    title: "Principal Investigator (Research Grant)",
+    institution: "Dipanegara Foundation | Makassar, Indonesia",
+    description: "Led institutional grant project on YOLO visual detection algorithms for public health monitoring. Produced two first-author peer-reviewed journal papers on real-time mask detection and IoT notification integration.",
+    iconType: "award"
+  },
+  {
+    id: "time-independent",
+    year: "2019 - 2020",
+    title: "Independent Computer Vision Researcher",
+    institution: "Makassar, Indonesia",
+    description: "Prototyped facial feature tracking pipelines, head-pose estimation scripts, and lightweight classification models for interactive systems.",
+    iconType: "research"
+  },
+  {
+    id: "time-master",
+    year: "2017 - 2019",
+    title: "Master of Engineering (M.Eng. / M.T.) in Informatics",
+    institution: "Hasanuddin University (UNHAS) | Makassar, Indonesia",
+    description: "Department of Informatics, Graduate School of Engineering. Thesis: 'Early Health Detection for Kindergarten Students at School Using Image Processing Technology' (Supervisor: Prof. Dr. Ir. Zahir Zainuddin, M.Sc.). Conferred: May 2019.",
     iconType: "education"
   },
   {
-    id: "time-3",
-    year: "Completed",
-    title: "Bachelor's Degree",
-    institution: "Universitas Dipa Makassar | Makassar, Indonesia",
-    description: "Gained a solid foundation in core information technology, programming, and software fundamentals. Sparked an early interest in computing systems and how users interact with digital interfaces.",
+    id: "time-bachelor",
+    year: "2012 - 2016",
+    title: "Bachelor of Computer Science (B.C.S. / S.Kom.) — Cum Laude",
+    institution: "Dipa Makassar University (formerly STMIK Dipanegara) | Indonesia",
+    description: "Information Systems Program. Graduated Cum Laude; awarded Best Student Award (Ranked 3rd Outstanding Graduate, Information Systems). Thesis on profile matching algorithms for automated scoring.",
     iconType: "education"
   }
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: "focus",
-    title: "Research Focus",
+    id: "hci-vision",
+    title: "Computer Vision & Interaction",
     skills: [
-      { name: "Human-Computer Interaction (HCI)", level: "Advanced", description: "Design, prototyping, and user evaluation of interactive computing systems." },
-      { name: "Digital Well-being", level: "Advanced", description: "Developing technological solutions to promote digital wellness and eye health." },
-      { name: "Systematic Literature Review (SLR)", level: "Advanced", description: "Comprehensive methodologies for surveying and synthesis of research landscapes." },
-      { name: "Physiological Computing", level: "Intermediate", description: "Using physiological data (ECG, eye tracking, EDA) to build adaptive systems." }
+      { name: "Markerless Facial & Eye Telemetry", level: "Advanced", description: "MediaPipe, dlib, facial landmark tracking, Eye Aspect Ratio (EAR), and ocular feature measurement." },
+      { name: "3D Head-Pose Estimation", level: "Advanced", description: "Robust tracking across non-frontal angles, head tilt, and low-illumination environments." },
+      { name: "Adaptive Intervention Pacing", level: "Advanced", description: "Randomized exponential backoff and recommended healthy blink-rate threshold estimators (15–30 BPM) to prevent prompt habituation." },
+      { name: "Human-Subject User Studies", level: "Advanced", description: "Cognitive workload quantification (NASA-TLX), System Usability Scale (SUS), and non-parametric stats." }
     ]
   },
   {
-    id: "technical",
-    title: "Technical Proficiency",
+    id: "programming-telemetry",
+    title: "Programming, Hardware & Telemetry",
     skills: [
-      { name: "Python", level: "Advanced", description: "Data science ecosystem: NumPy, Pandas, OpenCV, PyTorch, Scikit-Learn." },
-      { name: "Machine Learning", level: "Advanced", description: "Developing lightweight classification and regression models for real-time edge devices." },
-      { name: "Context-Aware System Design", level: "Advanced", description: "Architecting software that adapts behavior based on user context and cognitive load." },
-      { name: "Data Analysis & Visualization", level: "Advanced", description: "Statistical modeling, user-study analysis (ANOVA, t-tests), and plotting with Seaborn/D3." },
-      { name: "Front-End Development (React/TS)", level: "Intermediate", description: "Building highly interactive research interfaces, visualization dashboards, and user testbeds." }
+      { name: "Python Ecosystem", level: "Advanced", description: "OpenCV, MediaPipe, NumPy, scikit-learn, PyQt, PyTorch for edge ML and real-time processing." },
+      { name: "Game Interaction & Unity 3D", level: "Advanced", description: "C# telemetry routing, alternative input integration (eye tracking, AR/MR), Construct 2, Greenfoot." },
+      { name: "Analog–Digital Hardware Fusion", level: "Intermediate", description: "ESP32/ESP8266 microcontrollers, I2C sensor interfacing, and low-latency JSON over MQTT / Serial." },
+      { name: "Modern Web & Dashboards", level: "Intermediate", description: "React 19, TypeScript, Tailwind CSS, Recharts for experiment testbeds and visualization portals." }
+    ]
+  },
+  {
+    id: "teaching-professional",
+    title: "Teaching, Peer-Review & Certification",
+    skills: [
+      { name: "Higher Education Methodology", level: "Advanced", description: "PEKERTI Certified by Kemendikbudristek (Higher Education Teaching Methodology, 2022)." },
+      { name: "International Peer-Review Service", level: "Advanced", description: "Reviewer for International Journal of Human-Computer Interaction (Taylor & Francis, Q1, IF: 3.4) and PeerJ Computer Science (Q2)." },
+      { name: "Cloud & Security Certification", level: "Intermediate", description: "100-Hour Professional Certification in Cloud and Security Network Systems (Kemendikbudristek & Lintasarta)." },
+      { name: "English Proficiency", level: "Advanced", description: "Official ETS TOEIC Score: 700; experienced conducting research seminars and technical teaching in English." }
     ]
   }
 ];

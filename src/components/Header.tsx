@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Download, FileText, Mail } from 'lucide-react';
+import { Menu, X, FileText, Mail } from 'lucide-react';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 
 interface HeaderProps {
   onOpenCV: () => void;
@@ -7,6 +8,7 @@ interface HeaderProps {
 }
 
 export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
+  const { hero } = usePortfolioData();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,6 +22,7 @@ export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
 
   const navLinks = [
     { name: 'About', href: '#about' },
+    { name: 'Research', href: '#research' },
     { name: 'Publications', href: '#publications' },
     { name: 'Skills', href: '#skills' }
   ];
@@ -38,13 +41,13 @@ export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
           {/* Logo */}
           <a
             href="#hero"
-            className="font-display text-2xl font-semibold text-primary tracking-tight select-none cursor-pointer"
+            className="font-display text-base sm:text-xl font-semibold text-primary tracking-tight select-none cursor-pointer whitespace-nowrap truncate max-w-[260px] sm:max-w-none"
           >
-            M. Furqan Rasyid
+            {hero?.name || 'Muhammad Furqan Rasyid'}
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-8 items-center">
+          <div className="hidden md:flex gap-6 items-center">
             {navLinks.map(link => (
               <a
                 key={link.name}
@@ -56,14 +59,14 @@ export default function Header({ onOpenCV, onOpenContact }: HeaderProps) {
             ))}
             <button
               onClick={onOpenContact}
-              className="text-gray-500 hover:text-primary transition-colors duration-200 font-sans text-xs uppercase tracking-wider font-semibold flex items-center gap-1"
+              className="text-gray-500 hover:text-primary transition-colors duration-200 font-sans text-xs uppercase tracking-wider font-semibold flex items-center gap-1 cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5" />
               Inquire
             </button>
             <button
               onClick={onOpenCV}
-              className="bg-primary text-white px-4 py-2 rounded font-sans text-xs font-semibold hover:bg-primary/95 transition-all duration-200 uppercase tracking-wider flex items-center gap-1.5 shadow-sm active:scale-[0.98]"
+              className="bg-primary text-white px-4 py-2 rounded font-sans text-xs font-semibold hover:bg-primary/95 transition-all duration-200 uppercase tracking-wider flex items-center gap-1.5 shadow-sm active:scale-[0.98] cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               View CV

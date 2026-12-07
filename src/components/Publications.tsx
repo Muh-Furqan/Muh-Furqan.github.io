@@ -1,35 +1,40 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { FileText, Copy, Check, Search, Filter, BarChart2, BookOpen, Quote, RefreshCw, ExternalLink } from 'lucide-react';
-import { publications as staticPublications, citationData as staticCitationData } from '../data';
+import { Copy, Check, Search, Filter, ExternalLink, ArrowUpDown, Layers, Grid } from 'lucide-react';
 import { Publication } from '../types';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-
-// ── Types for live scholar data ────────────────────────────────────────────────
-interface ScholarStats {
-  totalCitations: number;
-  hIndex: number;
-  i10Index: number;
-  totalPapers: number;
-}
-interface CitationPoint { year: string; citations: number; papers: number; }
-interface LivePublication {
-  id: string; title: string; authors: string; venue: string;
-  year: number; citedByCount?: number; tags: string[]; doi?: string | null;
-  openAlexId?: string; bibtex?: string; abstract?: string;
-}
-interface ScholarData {
-  lastUpdated: string;
-  stats: ScholarStats;
-  citationChart: CitationPoint[];
-  publications: LivePublication[];
-}
+import { usePortfolioData } from '../context/PortfolioDataContext';
 
 // ── Derive all unique tags from a publication list ─────────────────────────────
 function getAllTags(pubs: { tags: string[] }[]): string[] {
   const set = new Set<string>();
-  pubs.forEach(p => p.tags.forEach(t => set.add(t)));
-  return ['All', ...Array.from(set).sort()];
+  pubs.forEach(p => p.tags?.forEach(t => set.add(t)));
+  return ['All Topics', ...Array.from(set).sort()];
+}
+
+// ── Derive all unique years from a publication list ────────────────────────────
+function getAllYears(pubs: { year?: number }[]): string[] {
+  const set = new Set<number>();
+  pubs.forEach(p => {
+    if (p.year && p.year > 0) set.add(p.year);
+  });
+  const sortedYears = Array.from(set).sort((a, b) => b - a);
+  return ['All Years', ...sortedYears.map(String)];
+}
+
+// ── Bold the author's own name in bibliography author lists ────────────────────
+function formatAuthors(authors: string): React.ReactNode {
+  const regex = /(Muhammad Furqan Rasyid|M\.?\s*Furqan Rasyid|M\.?\s*F\.?\s*Rasyid|MF Rasyid|M Rasyid)/gi;
+  const parts = authors.split(regex);
+  return parts.map((part, idx) =>
+    regex.test(part) ? (
+      <strong key={idx} className="font-semibold text-gray-900">
+        {part}
+      </strong>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
 }
 
 // ── Format a relative "last updated" label ─────────────────────────────────────
@@ -42,51 +47,37 @@ function formatUpdated(iso: string): string {
 
 export default function Publications() {
   const [searchQuery, setSearchQuery]   = useState('');
-  const [selectedTag, setSelectedTag]   = useState('All');
+  const [selectedTag, setSelectedTag]   = useState('All Topics');
+  const [selectedYear, setSelectedYear] = useState('All Years');
+  const [sortBy, setSortBy]             = useState<'newest' | 'cited' | 'oldest' | 'title'>('newest');
+  const [groupByYear, setGroupByYear]   = useState(true);
   const [expandedPub, setExpandedPub]   = useState<string | null>(null);
   const [copiedPub,   setCopiedPub]     = useState<string | null>(null);
 
-  // Live data state — starts from static fallback, upgrades to fetched data
-  const [liveData,   setLiveData]   = useState<ScholarData | null>(null);
-  const [fetchStatus, setFetchStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
-
-  // ── Fetch scholar_data.json on mount ────────────────────────────────────────
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch('./scholar_data.json', { signal: controller.signal, cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-      .then((data: ScholarData) => {
-        // Always store fetched data (for stats/chart), even if publications list is empty
-        setLiveData(data);
-        if (data.publications && data.publications.length > 0) {
-          setFetchStatus('live');     // Full live mode: use fetched publications too
-        } else {
-          setFetchStatus('fallback'); // Partial: use fetched stats but static publications
-        }
-      })
-      .catch(() => setFetchStatus('fallback'));
-    return () => controller.abort();
-  }, []);
-
-  // ── Resolve which data source to use ────────────────────────────────────────
-  const isLive         = fetchStatus === 'live'  && liveData !== null;
-  const hasData        = fetchStatus !== 'loading' && liveData !== null;
-  // Publications list: use live if available, else static
-  const publications   = isLive ? (liveData!.publications as Publication[]) : staticPublications;
-  // Chart + stats: use fetched JSON whenever we have it (even in fallback mode)
-  const citationData   = hasData ? liveData!.citationChart : staticCitationData;
-  const stats          = hasData ? liveData!.stats         : null;
-  const lastUpdated    = hasData ? formatUpdated(liveData!.lastUpdated) : null;
+  const { publications, scholarStats, citationChart, lastUpdated } = usePortfolioData();
 
   // ── Metrics ─────────────────────────────────────────────────────────────────
-  const totalCitations = stats?.totalCitations ?? '—';
-  const hIndex         = stats?.hIndex         ?? '—';
-  const i10Index       = stats?.i10Index       ?? '—';
-  // Publications count: prefer stats, then actual list length
-  const totalPapers    = stats?.totalPapers    ?? publications.length;
+  const totalCitations = scholarStats?.totalCitations ?? '—';
+  const hIndex         = scholarStats?.hIndex         ?? '—';
+  const i10Index       = scholarStats?.i10Index       ?? '—';
+  const totalPapers    = scholarStats?.totalPapers    ?? publications.length;
 
-  // ── Tags ────────────────────────────────────────────────────────────────────
-  const tagsList = getAllTags(publications);
+  const citationData   = citationChart && citationChart.length > 0 ? citationChart : [];
+  const formattedDate  = lastUpdated ? formatUpdated(lastUpdated) : 'Recently';
+
+  // ── Filters & Options ───────────────────────────────────────────────────────
+  const tagsList  = useMemo(() => getAllTags(publications), [publications]);
+  const yearsList = useMemo(() => getAllYears(publications), [publications]);
+
+  // Year counts mapping
+  const yearCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    publications.forEach(p => {
+      const y = String(p.year || 'Other');
+      map[y] = (map[y] || 0) + 1;
+    });
+    return map;
+  }, [publications]);
 
   // ── Copy BibTeX ─────────────────────────────────────────────────────────────
   const handleCopyBib = (pubId: string, bibtex?: string) => {
@@ -96,281 +87,425 @@ export default function Publications() {
     setTimeout(() => setCopiedPub(null), 1800);
   };
 
-  // ── Filter ──────────────────────────────────────────────────────────────────
-  const filteredPubs = publications.filter((pub: Publication) => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      pub.title.toLowerCase().includes(q) ||
-      pub.authors.toLowerCase().includes(q) ||
-      pub.venue.toLowerCase().includes(q);
-    const matchesTag = selectedTag === 'All' || pub.tags.includes(selectedTag);
-    return matchesSearch && matchesTag;
-  });
+  // ── Filtered & Sorted Publications ──────────────────────────────────────────
+  const filteredPubs = useMemo(() => {
+    const filtered = publications.filter((pub: Publication) => {
+      const q = searchQuery.toLowerCase();
+      const matchesSearch =
+        pub.title.toLowerCase().includes(q) ||
+        pub.authors.toLowerCase().includes(q) ||
+        pub.venue.toLowerCase().includes(q);
+      const matchesTag = selectedTag === 'All Topics' || pub.tags.includes(selectedTag);
+      const matchesYear = selectedYear === 'All Years' || String(pub.year) === selectedYear;
+      return matchesSearch && matchesTag && matchesYear;
+    });
+
+    // Sorting
+    return filtered.sort((a, b) => {
+      if (sortBy === 'newest') return (b.year || 0) - (a.year || 0);
+      if (sortBy === 'oldest') return (a.year || 0) - (b.year || 0);
+      if (sortBy === 'cited') return ((b as any).citedByCount || 0) - ((a as any).citedByCount || 0);
+      if (sortBy === 'title') return a.title.localeCompare(b.title);
+      return 0;
+    });
+  }, [publications, searchQuery, selectedTag, selectedYear, sortBy]);
+
+  // ── Grouping by Year ────────────────────────────────────────────────────────
+  const groupedByYear = useMemo(() => {
+    const groups: { year: number | string; pubs: Publication[] }[] = [];
+    const map = new Map<number | string, Publication[]>();
+
+    filteredPubs.forEach(p => {
+      const y = p.year || 'Other';
+      if (!map.has(y)) {
+        map.set(y, []);
+      }
+      map.get(y)!.push(p);
+    });
+
+    map.forEach((pubs, year) => {
+      groups.push({ year, pubs });
+    });
+
+    // Sort year groups
+    if (sortBy === 'oldest') {
+      groups.sort((a, b) => Number(a.year) - Number(b.year));
+    } else {
+      groups.sort((a, b) => Number(b.year) - Number(a.year));
+    }
+
+    return groups;
+  }, [filteredPubs, sortBy]);
 
   return (
-    <section id="publications" className="py-20 border-b border-gray-100 px-6 md:px-16 max-w-[1200px] mx-auto">
+    <section id="publications" className="scroll-mt-24 py-16 border-b border-gray-200/80 px-6 md:px-16 max-w-[1200px] mx-auto">
 
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-gray-100 pb-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 border-b border-gray-200 pb-4">
         <div>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-primary">Publications</h2>
-          <p className="font-sans text-xs text-gray-400 uppercase tracking-wider font-semibold mt-2">
-            Academic papers, journal articles, and conference proceedings
+          <h2 className="font-display text-3xl font-semibold text-primary">Publications</h2>
+          <p className="font-sans text-xs text-gray-500 uppercase tracking-wider font-medium mt-1.5">
+            Journal Articles &amp; Conference Proceedings
           </p>
         </div>
-        {/* Live / Fallback badge */}
-        <div className="mt-4 md:mt-0 flex items-center gap-2">
-          {fetchStatus === 'loading' && (
-            <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-gray-400 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded">
-              <RefreshCw className="w-3 h-3 animate-spin" /> Syncing…
-            </span>
-          )}
-          {fetchStatus === 'live' && (
-            <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" />
-              Live · {lastUpdated}
-            </span>
-          )}
-          {fetchStatus === 'fallback' && (
-            <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded">
-              Static Data
-            </span>
-          )}
+        <div className="mt-3 md:mt-0 flex flex-wrap items-center gap-3 text-xs font-sans text-gray-500">
+          <span>Updated {formattedDate}</span>
+          <span className="text-gray-300">·</span>
           <a
             href="https://scholar.google.com/citations?user=0BpWFwMAAAAJ"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-indigo-600 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded hover:bg-indigo-100 transition-colors"
+            className="text-primary hover:underline font-medium inline-flex items-center gap-1"
           >
-            <ExternalLink className="w-3 h-3" /> Google Scholar
+            Google Scholar <ExternalLink className="w-3 h-3" />
           </a>
         </div>
       </div>
 
-      {/* Citations Dashboard */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-
-        {/* Left: Citation Area Chart */}
-        <div className="lg:col-span-8 bg-white border border-gray-200/60 p-6 rounded-lg shadow-xs">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="font-display text-base font-bold text-primary flex items-center gap-2">
-              <BarChart2 className="w-5 h-5 text-indigo-500" />
-              Academic Citations Over Time
-            </h3>
-            {isLive && (
-              <span className="text-[10px] font-mono font-bold uppercase text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
-                Via OpenAlex
-              </span>
-            )}
-          </div>
-
-          <div className="h-[200px] w-full font-mono text-xs select-none">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={citationData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="colorCitations" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%"  stopColor="#002045" stopOpacity={0.15}/>
-                    <stop offset="95%" stopColor="#002045" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f4f6" />
-                <XAxis dataKey="year" tickLine={false} axisLine={false} stroke="#9ca3af" />
-                <YAxis tickLine={false} axisLine={false} stroke="#9ca3af" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#181c1e', borderRadius: '4px', border: 'none',
-                    color: '#f3f4f6', fontFamily: 'monospace', fontSize: '11px'
-                  }}
-                  itemStyle={{ color: '#adc7f7' }}
-                  labelStyle={{ color: '#9ca3af', fontWeight: 'bold' }}
-                />
-                <Area type="monotone" dataKey="citations" stroke="#002045" strokeWidth={2}
-                  fillOpacity={1} fill="url(#colorCitations)" />
-              </AreaChart>
-            </ResponsiveContainer>
+      {/* Citation Summary & Chart */}
+      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-10 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <h3 className="font-display text-base font-semibold text-primary">
+            Citations Over Time
+          </h3>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-sans text-xs text-gray-600">
+            <span><strong className="font-mono text-sm text-primary">{totalCitations}</strong> Citations</span>
+            <span className="text-gray-300">·</span>
+            <span><strong className="font-mono text-sm text-primary">{hIndex}</strong> h-index</span>
+            <span className="text-gray-300">·</span>
+            <span><strong className="font-mono text-sm text-primary">{i10Index}</strong> i10-index</span>
+            <span className="text-gray-300">·</span>
+            <span><strong className="font-mono text-sm text-primary">{totalPapers}</strong> Publications</span>
           </div>
         </div>
 
-        {/* Right: Metric Cards */}
-        <div className="lg:col-span-4 grid grid-cols-2 gap-4">
-          {[
-            { icon: Quote,     label: 'Total Citations', value: totalCitations },
-            { icon: BookOpen,  label: 'h-index',         value: hIndex },
-            { icon: FileText,  label: 'i10-index',       value: i10Index },
-            { icon: BarChart2, label: 'Publications',    value: totalPapers },
-          ].map(({ icon: Icon, label, value }) => (
-            <div key={label} className="bg-white border border-gray-200/60 p-5 rounded-lg flex flex-col justify-center items-center text-center">
-              <Icon className="w-5 h-5 text-indigo-400 mb-2 stroke-1" />
-              <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-gray-400">{label}</span>
-              <motion.span
-                key={String(value)}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="font-mono text-3xl font-bold text-primary mt-1"
-              >
-                {value}
-              </motion.span>
-            </div>
-          ))}
+        <div className="h-[170px] w-full font-mono text-xs select-none">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={citationData} margin={{ top: 8, right: 10, left: -25, bottom: 0 }}>
+              <defs>
+                <linearGradient id="colorCitations" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%"  stopColor="#002045" stopOpacity={0.14}/>
+                  <stop offset="95%" stopColor="#002045" stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f4f6" />
+              <XAxis dataKey="year" tickLine={false} axisLine={false} stroke="#6b7280" />
+              <YAxis tickLine={false} axisLine={false} stroke="#6b7280" />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#181c1e', borderRadius: '4px', border: 'none',
+                  color: '#f3f4f6', fontFamily: 'monospace', fontSize: '11px'
+                }}
+                itemStyle={{ color: '#adc7f7' }}
+                labelStyle={{ color: '#9ca3af', fontWeight: 'bold' }}
+              />
+              <Area type="monotone" dataKey="citations" stroke="#002045" strokeWidth={2}
+                fillOpacity={1} fill="url(#colorCitations)" />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
       </div>
 
-      {/* Search & Tag Filter */}
-      <div className="space-y-4 mb-8">
-        <div className="flex flex-col sm:flex-row gap-3">
+      {/* ── SEARCH & MULTI-FILTER CONTROL BAR ─────────────────────────────────── */}
+      <div className="space-y-4 mb-10 bg-gray-50/70 p-4 sm:p-5 rounded-lg border border-gray-200">
+        
+        {/* Row 1: Search Input + Sort + Group Toggle */}
+        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="relative flex-grow">
-            <Search className="absolute left-3 top-2.5 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3.5 top-3 w-4 h-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Search by title, author, or venue…"
+              placeholder="Search by paper title, co-author, venue, or keywords…"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary text-sm bg-gray-50 focus:bg-white transition-colors font-sans"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-primary text-sm bg-white font-sans"
             />
           </div>
-          <div className="grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto pb-2 shrink-0 font-sans text-xs font-semibold max-w-full">
-            {tagsList.map(t => (
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {/* Sort Selector */}
+            <div className="flex items-center gap-1.5 bg-white border border-gray-300 px-3 py-2 rounded-md text-xs font-medium text-gray-700">
+              <ArrowUpDown className="w-3.5 h-3.5 text-gray-500" />
+              <span className="text-gray-500">Sort:</span>
+              <select
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value as any)}
+                className="bg-transparent focus:outline-none font-semibold text-gray-800 cursor-pointer"
+              >
+                <option value="newest">Newest First</option>
+                <option value="cited">Most Cited</option>
+                <option value="oldest">Oldest First</option>
+                <option value="title">Title (A-Z)</option>
+              </select>
+            </div>
+
+            {/* Group by Year View Mode Toggle */}
+            <button
+              onClick={() => setGroupByYear(!groupByYear)}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
+                groupByYear ? 'bg-primary text-white border-primary' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-100'
+              }`}
+              title="Toggle timeline grouping by year"
+            >
+              {groupByYear ? <Layers className="w-3.5 h-3.5" /> : <Grid className="w-3.5 h-3.5" />}
+              {groupByYear ? 'Grouped by Year' : 'Flat List'}
+            </button>
+          </div>
+        </div>
+
+        {/* Row 2: Year Selector Buttons (wraps cleanly, never clipped) */}
+        <div className="pt-2 border-t border-gray-200/70">
+          <div className="flex flex-wrap items-center gap-1.5 font-sans text-xs">
+            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mr-1">
+              Year:
+            </span>
+            {yearsList.map(y => {
+              const count = y === 'All Years' ? publications.length : (yearCounts[y] || 0);
+              const isActive = selectedYear === y;
+              return (
+                <button
+                  key={y}
+                  onClick={() => setSelectedYear(y)}
+                  className={`px-2.5 py-1 rounded font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs ${
+                    isActive
+                      ? 'bg-primary text-white'
+                      : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                  }`}
+                >
+                  <span>{y}</span>
+                  <span className={`text-[10px] font-mono ${
+                    isActive ? 'text-white/80' : 'text-gray-400'
+                  }`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Row 3: Topic / Tag Filter Buttons (wraps cleanly, never clipped) */}
+        <div className="pt-2 border-t border-gray-200/70 flex flex-wrap items-center gap-1.5 font-sans text-xs">
+          <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mr-1">
+            Topic:
+          </span>
+          {tagsList.map(t => {
+            const isActive = selectedTag === t;
+            return (
               <button
                 key={t}
                 onClick={() => setSelectedTag(t)}
-                className={`px-3 py-1.5 rounded-sm whitespace-nowrap transition-all ${
-                  selectedTag === t ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                className={`px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-primary text-white'
+                    : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                 }`}
               >
                 {t}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-        <p className="text-xs font-sans text-gray-400">
-          Showing <span className="font-bold text-gray-700">{filteredPubs.length}</span> of <span className="font-bold text-gray-700">{publications.length}</span> publications
-        </p>
+
+        {/* Result Counter & Active Filter Pills */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-sans text-gray-500">
+          <p>
+            Showing <span className="font-semibold text-gray-900">{filteredPubs.length}</span> of <span className="font-semibold text-gray-900">{publications.length}</span> publications
+            {selectedYear !== 'All Years' && <span> in <strong className="text-primary">{selectedYear}</strong></span>}
+            {selectedTag !== 'All Topics' && <span> · <strong className="text-primary">{selectedTag}</strong></span>}
+          </p>
+
+          {(selectedYear !== 'All Years' || selectedTag !== 'All Topics' || searchQuery) && (
+            <button
+              onClick={() => { setSelectedYear('All Years'); setSelectedTag('All Topics'); setSearchQuery(''); }}
+              className="text-primary hover:underline font-medium cursor-pointer text-xs"
+            >
+              Reset filters
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Publications List */}
-      <div className="space-y-6">
-        {filteredPubs.length === 0 ? (
-          <div className="py-12 bg-white rounded-lg border border-gray-200/60 text-center text-gray-400 font-sans">
-            <Filter className="w-12 h-12 stroke-1 mx-auto mb-2.5" />
-            <p className="text-sm font-semibold">No publications match your criteria</p>
-            <p className="text-xs text-gray-500 mt-0.5">Try searching for other terms or resetting filters.</p>
-          </div>
-        ) : (
-          filteredPubs.map((pub: Publication, index: number) => (
-            <motion.div
-              key={pub.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ delay: Math.min(index * 0.04, 0.3) }}
-              className="bg-white border border-gray-200/60 p-6 sm:p-8 rounded-lg shadow-xs hover:border-primary/30 hover:shadow-md transition-all duration-300 flex flex-col md:flex-row gap-6 items-start"
-            >
-              {/* Year badge (Desktop) */}
-              <div className="hidden md:flex flex-col items-center pt-1 shrink-0">
-                <div className="w-12 h-12 rounded bg-primary/5 flex items-center justify-center">
-                  <FileText className="text-primary w-6 h-6 stroke-[1.5]" />
-                </div>
-                <span className="font-mono text-[10px] font-bold text-gray-400 mt-2">{pub.year}</span>
-              </div>
-
-              {/* Content */}
-              <div className="flex-grow space-y-3">
-                <h3 className="font-display text-xl font-semibold text-gray-900 tracking-tight leading-snug">
-                  {pub.title}
+      {/* ── PUBLICATIONS LISTING (Clean Academic Bibliography) ────────────────── */}
+      {filteredPubs.length === 0 ? (
+        <div className="py-12 bg-white rounded-lg border border-gray-200 text-center text-gray-500 font-sans">
+          <Filter className="w-10 h-10 stroke-1 mx-auto mb-3 text-gray-300" />
+          <h4 className="text-base font-semibold text-gray-700">No publications found</h4>
+          <p className="text-xs text-gray-500 mt-1">Try selecting another year or topic filter, or search with different keywords.</p>
+          <button
+            onClick={() => { setSelectedYear('All Years'); setSelectedTag('All Topics'); setSearchQuery(''); }}
+            className="mt-4 px-4 py-2 bg-primary text-white text-xs font-medium rounded hover:bg-primary/90 transition-colors cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : groupByYear && selectedYear === 'All Years' ? (
+        /* Grouped by Year Bibliography */
+        <div className="space-y-10">
+          {groupedByYear.map(group => (
+            <div key={String(group.year)}>
+              {/* Clean Year Heading */}
+              <div className="flex items-baseline justify-between border-b border-gray-300 pb-2 mb-2">
+                <h3 className="font-display text-xl font-semibold text-primary">
+                  {group.year}
                 </h3>
-
-                <p className="font-sans text-sm text-primary font-semibold">
-                  {pub.authors}
-                </p>
-
-                <p className="font-sans text-sm text-gray-500 font-medium">
-                  <span className="font-semibold text-gray-800 italic">{pub.venue}</span>
-                  <span className="mx-1 text-gray-300">·</span>
-                  <span>{pub.year}</span>
-                  {(pub as any).citedByCount !== undefined && (pub as any).citedByCount > 0 && (
-                    <>
-                      <span className="mx-1 text-gray-300">·</span>
-                      <span className="text-indigo-600 font-bold">{(pub as any).citedByCount} cited</span>
-                    </>
-                  )}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {pub.tags.map((tag, i) => (
-                    <span key={i} className="bg-gray-50 border border-gray-200 text-gray-600 font-sans text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Abstract (expandable) */}
-                <AnimatePresence>
-                  {expandedPub === pub.id && pub.abstract && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden bg-gray-50 rounded-md p-5 border border-gray-200 text-xs text-gray-600 font-sans leading-relaxed mt-4"
-                    >
-                      <span className="font-bold text-gray-800 uppercase tracking-widest text-[9px] block mb-2">Abstract</span>
-                      <p>{pub.abstract}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* Actions */}
-                <div className="flex flex-wrap gap-4 pt-4 border-t border-gray-100 mt-4 text-xs font-semibold font-sans">
-                  {pub.abstract && (
-                    <button
-                      onClick={() => setExpandedPub(expandedPub === pub.id ? null : pub.id)}
-                      className="text-primary hover:text-primary/80 transition-colors"
-                    >
-                      {expandedPub === pub.id ? 'Hide Abstract' : 'Read Abstract'}
-                    </button>
-                  )}
-
-                  {pub.bibtex && (
-                    <button
-                      onClick={() => handleCopyBib(pub.id, pub.bibtex)}
-                      className="text-gray-500 hover:text-primary transition-colors flex items-center gap-1"
-                    >
-                      {copiedPub === pub.id ? (
-                        <><Check className="w-3.5 h-3.5 text-emerald-500" /><span className="text-emerald-500">BibTeX Copied!</span></>
-                      ) : (
-                        <><Copy className="w-3.5 h-3.5" /><span>Copy BibTeX</span></>
-                      )}
-                    </button>
-                  )}
-
-                  {pub.doi && (
-                    <a
-                      href={`https://doi.org/${pub.doi}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-400 font-mono text-[10px] font-bold uppercase flex items-center gap-1 hover:text-indigo-600 transition-colors"
-                    >
-                      <ExternalLink className="w-3 h-3" /> DOI
-                    </a>
-                  )}
-
-                  {(pub as any).openAlexId && (
-                    <a
-                      href={`https://openalex.org/works/${(pub as any).openAlexId}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-400 font-mono text-[10px] font-bold uppercase flex items-center gap-1 hover:text-indigo-600 transition-colors"
-                    >
-                      <ExternalLink className="w-3 h-3" /> OpenAlex
-                    </a>
-                  )}
-                </div>
+                <span className="font-mono text-xs text-gray-500">
+                  {group.pubs.length} {group.pubs.length === 1 ? 'paper' : 'papers'}
+                </span>
               </div>
-            </motion.div>
-          ))
+
+              <div className="divide-y divide-gray-200/80">
+                {group.pubs.map((pub, idx) => (
+                  <PublicationCard
+                    key={pub.id}
+                    pub={pub}
+                    index={idx}
+                    expandedPub={expandedPub}
+                    setExpandedPub={setExpandedPub}
+                    copiedPub={copiedPub}
+                    handleCopyBib={handleCopyBib}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        /* Flat List View */
+        <div className="divide-y divide-gray-200/80 border-t border-b border-gray-200/80">
+          {filteredPubs.map((pub, index) => (
+            <PublicationCard
+              key={pub.id}
+              pub={pub}
+              index={index}
+              expandedPub={expandedPub}
+              setExpandedPub={setExpandedPub}
+              copiedPub={copiedPub}
+              handleCopyBib={handleCopyBib}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+interface PublicationCardProps {
+  pub: Publication;
+  index: number;
+  expandedPub: string | null;
+  setExpandedPub: (id: string | null) => void;
+  copiedPub: string | null;
+  handleCopyBib: (id: string, bibtex?: string) => void;
+}
+
+// ── SUB-COMPONENT: Clean Bibliography Entry ───────────────────────────────────
+const PublicationCard: React.FC<PublicationCardProps> = ({
+  pub,
+  expandedPub,
+  setExpandedPub,
+  copiedPub,
+  handleCopyBib
+}) => {
+  const cites = (pub as any).citedByCount;
+  const pdfUrl = (pub as any).pdf_url;
+  const scholarLink = (pub as any).scholarLink;
+
+  return (
+    <article className="py-4 space-y-1.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="font-display text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+          {pub.title}
+        </h4>
+        {cites !== undefined && cites > 0 && (
+          <span className="font-mono text-xs text-gray-500 shrink-0">
+            Cited by {cites}
+          </span>
         )}
       </div>
-    </section>
+
+      <p className="font-sans text-xs sm:text-sm text-gray-600 leading-relaxed">
+        {formatAuthors(pub.authors)}
+      </p>
+
+      <p className="font-sans text-xs text-gray-500">
+        <span className="italic text-gray-700">{pub.venue}</span>
+        {pub.year ? <span>, {pub.year}</span> : null}
+      </p>
+
+      {/* Abstract (expandable) */}
+      <AnimatePresence>
+        {expandedPub === pub.id && pub.abstract && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden bg-gray-50 rounded p-4 border border-gray-200 text-xs text-gray-600 font-sans leading-relaxed mt-2"
+          >
+            <span className="font-semibold text-gray-800 uppercase tracking-wider text-[10px] block mb-1">Abstract</span>
+            <p>{pub.abstract}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Compact Action Links */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs font-sans">
+        {pub.abstract && (
+          <button
+            onClick={() => setExpandedPub(expandedPub === pub.id ? null : pub.id)}
+            className="text-primary hover:underline font-medium cursor-pointer"
+          >
+            {expandedPub === pub.id ? 'Hide Abstract' : 'Abstract'}
+          </button>
+        )}
+
+        {pub.bibtex && (
+          <button
+            onClick={() => handleCopyBib(pub.id, pub.bibtex)}
+            className="text-gray-600 hover:text-primary transition-colors inline-flex items-center gap-1 cursor-pointer font-medium"
+          >
+            {copiedPub === pub.id ? (
+              <><Check className="w-3 h-3 text-emerald-600" /><span className="text-emerald-600">Copied</span></>
+            ) : (
+              <><Copy className="w-3 h-3" /><span>BibTeX</span></>
+            )}
+          </button>
+        )}
+
+        {pub.doi && (
+          <a
+            href={`https://doi.org/${pub.doi}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-600 hover:text-primary inline-flex items-center gap-1 font-medium"
+          >
+            DOI <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
+
+        {pdfUrl && (
+          <a
+            href={pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-600 hover:text-primary inline-flex items-center gap-1 font-medium"
+          >
+            PDF <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
+
+        {scholarLink && (
+          <a
+            href={scholarLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-500 hover:text-primary inline-flex items-center gap-1"
+          >
+            Scholar <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,4 +1,5 @@
 import { Mail, Linkedin, Globe, FileText, GraduationCap } from 'lucide-react';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 
 interface FooterProps {
   onOpenCV: () => void;
@@ -6,13 +7,15 @@ interface FooterProps {
 }
 
 export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
+  const { hero } = usePortfolioData();
+
   return (
     <footer className="bg-gray-50 border-t border-gray-100 w-full py-10 px-6 md:px-16 mt-20 select-none">
       <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         
         {/* Left Credit Info */}
-        <div className="font-sans text-xs text-gray-400 font-semibold text-center md:text-left">
-          © 2026 Muhammad Furqan Rasyid. Built for academic excellence.
+        <div className="font-sans text-xs text-gray-500 text-center md:text-left">
+          © {new Date().getFullYear()} {hero?.name || 'Muhammad Furqan Rasyid'}
         </div>
 
         {/* Right Social & Actions wrapper */}
@@ -24,7 +27,7 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
             <Mail className="w-3.5 h-3.5" />
             Email
           </button>
-          
+
           <a
             href="https://www.linkedin.com/in/muhammad-furqan-rasyid-6a32951a6/"
             target="_blank"
@@ -68,7 +71,7 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
           {/* Download CV Uppercase block button */}
           <button
             onClick={onOpenCV}
-            className="bg-primary text-white px-4 py-2 rounded font-sans text-xs font-semibold hover:bg-primary/95 transition-all duration-200 uppercase tracking-widest flex items-center gap-1.5 shadow-sm active:scale-98"
+            className="bg-primary text-white px-4 py-2 rounded font-sans text-xs font-semibold hover:bg-primary/95 transition-all duration-200 uppercase tracking-widest flex items-center gap-1.5 shadow-sm active:scale-98 cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             Download CV
