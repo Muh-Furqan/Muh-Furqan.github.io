@@ -28,7 +28,7 @@ function formatAuthors(authors: string): React.ReactNode {
   const parts = authors.split(regex);
   return parts.map((part, idx) =>
     regex.test(part) ? (
-      <strong key={idx} className="font-semibold text-gray-900 dark:text-slate-100">
+      <strong key={idx} className="font-semibold text-gray-900">
         {part}
       </strong>
     ) : (
@@ -138,24 +138,24 @@ export default function Publications() {
   }, [filteredPubs, sortBy]);
 
   return (
-    <section id="publications" className="scroll-mt-20 py-12 border-b border-gray-200 dark:border-slate-800 px-6 md:px-12 max-w-4xl mx-auto">
+    <section id="publications" className="scroll-mt-24 py-16 border-b border-gray-200/80 px-6 md:px-16 max-w-[1200px] mx-auto">
 
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 border-b border-gray-200 pb-4">
         <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-primary dark:text-slate-100">Publications</h2>
-          <p className="font-sans text-xs text-gray-500 dark:text-slate-400 uppercase tracking-wider font-medium mt-1">
+          <h2 className="font-display text-3xl font-semibold text-primary">Publications</h2>
+          <p className="font-sans text-xs text-gray-500 uppercase tracking-wider font-medium mt-1.5">
             Journal Articles &amp; Conference Proceedings
           </p>
         </div>
-        <div className="mt-3 md:mt-0 flex flex-wrap items-center gap-3 text-xs font-sans text-gray-500 dark:text-slate-400">
+        <div className="mt-3 md:mt-0 flex flex-wrap items-center gap-3 text-xs font-sans text-gray-500">
           <span>Updated {formattedDate}</span>
-          <span className="text-gray-300 dark:text-slate-700">·</span>
+          <span className="text-gray-300">·</span>
           <a
             href="https://scholar.google.com/citations?user=0BpWFwMAAAAJ"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary dark:text-sky-400 hover:underline font-medium inline-flex items-center gap-1"
+            className="text-primary hover:underline font-medium inline-flex items-center gap-1"
           >
             Google Scholar <ExternalLink className="w-3 h-3" />
           </a>
@@ -163,34 +163,34 @@ export default function Publications() {
       </div>
 
       {/* Citation Summary & Chart */}
-      <div className="bg-gray-50/60 dark:bg-slate-900/70 border border-gray-200 dark:border-slate-800 rounded-lg p-5 mb-8 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-slate-800 pb-3">
-          <h3 className="font-display text-base font-semibold text-primary dark:text-slate-100">
+      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-10 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <h3 className="font-display text-base font-semibold text-primary">
             Citations Over Time
           </h3>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-xs text-gray-600 dark:text-slate-300">
-            <span><strong className="font-mono text-sm text-primary dark:text-sky-400">{totalCitations}</strong> Citations</span>
-            <span className="text-gray-300 dark:text-slate-700">·</span>
-            <span><strong className="font-mono text-sm text-primary dark:text-sky-400">{hIndex}</strong> h-index</span>
-            <span className="text-gray-300 dark:text-slate-700">·</span>
-            <span><strong className="font-mono text-sm text-primary dark:text-sky-400">{i10Index}</strong> i10-index</span>
-            <span className="text-gray-300 dark:text-slate-700">·</span>
-            <span><strong className="font-mono text-sm text-primary dark:text-sky-400">{totalPapers}</strong> Publications</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-sans text-xs text-gray-600">
+            <span><strong className="font-mono text-sm text-primary">{totalCitations}</strong> Citations</span>
+            <span className="text-gray-300">·</span>
+            <span><strong className="font-mono text-sm text-primary">{hIndex}</strong> h-index</span>
+            <span className="text-gray-300">·</span>
+            <span><strong className="font-mono text-sm text-primary">{i10Index}</strong> i10-index</span>
+            <span className="text-gray-300">·</span>
+            <span><strong className="font-mono text-sm text-primary">{totalPapers}</strong> Publications</span>
           </div>
         </div>
 
-        <div className="h-[160px] w-full font-mono text-xs select-none">
+        <div className="h-[170px] w-full font-mono text-xs select-none">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={citationData} margin={{ top: 8, right: 10, left: -25, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorCitations" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%"  stopColor="#3b82f6" stopOpacity={0.22}/>
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                  <stop offset="5%"  stopColor="#002045" stopOpacity={0.14}/>
+                  <stop offset="95%" stopColor="#002045" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" strokeOpacity={0.3} />
-              <XAxis dataKey="year" tickLine={false} axisLine={false} stroke="#64748b" />
-              <YAxis tickLine={false} axisLine={false} stroke="#64748b" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f4f6" />
+              <XAxis dataKey="year" tickLine={false} axisLine={false} stroke="#6b7280" />
+              <YAxis tickLine={false} axisLine={false} stroke="#6b7280" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#181c1e', borderRadius: '4px', border: 'none',
@@ -199,7 +199,7 @@ export default function Publications() {
                 itemStyle={{ color: '#adc7f7' }}
                 labelStyle={{ color: '#9ca3af', fontWeight: 'bold' }}
               />
-              <Area type="monotone" dataKey="citations" stroke="#2563eb" strokeWidth={2}
+              <Area type="monotone" dataKey="citations" stroke="#002045" strokeWidth={2}
                 fillOpacity={1} fill="url(#colorCitations)" />
             </AreaChart>
           </ResponsiveContainer>
@@ -207,39 +207,35 @@ export default function Publications() {
       </div>
 
       {/* ── SEARCH & MULTI-FILTER CONTROL BAR ─────────────────────────────────── */}
-      <div className="space-y-4 mb-8 bg-gray-50/70 dark:bg-slate-900/70 p-4 rounded-lg border border-gray-200 dark:border-slate-800">
+      <div className="space-y-4 mb-10 bg-gray-50/70 p-4 sm:p-5 rounded-lg border border-gray-200">
         
         {/* Row 1: Search Input + Sort + Group Toggle */}
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="relative flex-grow">
             <Search className="absolute left-3.5 top-3 w-4 h-4 text-gray-400" />
             <input
-              id="pub-search"
-              name="pub-search"
               type="text"
               placeholder="Search by paper title, co-author, venue, or keywords…"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-slate-700 rounded-md focus:outline-none focus:border-primary dark:focus:border-sky-400 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 font-sans"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-primary text-sm bg-white font-sans"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {/* Sort Selector */}
-            <div className="flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 px-3 py-2 rounded-md text-xs font-medium text-gray-700 dark:text-slate-200">
-              <ArrowUpDown className="w-3.5 h-3.5 text-gray-500 dark:text-slate-400" />
-              <span className="text-gray-500 dark:text-slate-400">Sort:</span>
+            <div className="flex items-center gap-1.5 bg-white border border-gray-300 px-3 py-2 rounded-md text-xs font-medium text-gray-700">
+              <ArrowUpDown className="w-3.5 h-3.5 text-gray-500" />
+              <span className="text-gray-500">Sort:</span>
               <select
-                id="pub-sort"
-                name="pub-sort"
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as any)}
-                className="bg-transparent focus:outline-none font-semibold text-gray-800 dark:text-slate-100 cursor-pointer"
+                className="bg-transparent focus:outline-none font-semibold text-gray-800 cursor-pointer"
               >
-                <option value="newest" className="dark:bg-slate-800">Newest First</option>
-                <option value="cited" className="dark:bg-slate-800">Most Cited</option>
-                <option value="oldest" className="dark:bg-slate-800">Oldest First</option>
-                <option value="title" className="dark:bg-slate-800">Title (A-Z)</option>
+                <option value="newest">Newest First</option>
+                <option value="cited">Most Cited</option>
+                <option value="oldest">Oldest First</option>
+                <option value="title">Title (A-Z)</option>
               </select>
             </div>
 
@@ -247,9 +243,7 @@ export default function Publications() {
             <button
               onClick={() => setGroupByYear(!groupByYear)}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
-                groupByYear
-                  ? 'bg-primary dark:bg-sky-600 text-white border-primary dark:border-sky-600'
-                  : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700'
+                groupByYear ? 'bg-primary text-white border-primary' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-100'
               }`}
               title="Toggle timeline grouping by year"
             >
@@ -260,9 +254,9 @@ export default function Publications() {
         </div>
 
         {/* Row 2: Year Selector Buttons (wraps cleanly, never clipped) */}
-        <div className="pt-2 border-t border-gray-200/70 dark:border-slate-800">
+        <div className="pt-2 border-t border-gray-200/70">
           <div className="flex flex-wrap items-center gap-1.5 font-sans text-xs">
-            <span className="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mr-1">
+            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mr-1">
               Year:
             </span>
             {yearsList.map(y => {
@@ -274,13 +268,13 @@ export default function Publications() {
                   onClick={() => setSelectedYear(y)}
                   className={`px-2.5 py-1 rounded font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs ${
                     isActive
-                      ? 'bg-primary dark:bg-sky-600 text-white'
-                      : 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white'
+                      ? 'bg-primary text-white'
+                      : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                   }`}
                 >
                   <span>{y}</span>
                   <span className={`text-[10px] font-mono ${
-                    isActive ? 'text-white/80' : 'text-gray-400 dark:text-slate-500'
+                    isActive ? 'text-white/80' : 'text-gray-400'
                   }`}>
                     {count}
                   </span>
@@ -291,8 +285,8 @@ export default function Publications() {
         </div>
 
         {/* Row 3: Topic / Tag Filter Buttons (wraps cleanly, never clipped) */}
-        <div className="pt-2 border-t border-gray-200/70 dark:border-slate-800 flex flex-wrap items-center gap-1.5 font-sans text-xs">
-          <span className="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mr-1">
+        <div className="pt-2 border-t border-gray-200/70 flex flex-wrap items-center gap-1.5 font-sans text-xs">
+          <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mr-1">
             Topic:
           </span>
           {tagsList.map(t => {
@@ -303,8 +297,8 @@ export default function Publications() {
                 onClick={() => setSelectedTag(t)}
                 className={`px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-primary dark:bg-sky-600 text-white'
-                    : 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-primary text-white'
+                    : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                 }`}
               >
                 {t}
@@ -314,17 +308,17 @@ export default function Publications() {
         </div>
 
         {/* Result Counter & Active Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-sans text-gray-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-sans text-gray-500">
           <p>
-            Showing <span className="font-semibold text-gray-900 dark:text-slate-100">{filteredPubs.length}</span> of <span className="font-semibold text-gray-900 dark:text-slate-100">{publications.length}</span> publications
-            {selectedYear !== 'All Years' && <span> in <strong className="text-primary dark:text-sky-400">{selectedYear}</strong></span>}
-            {selectedTag !== 'All Topics' && <span> · <strong className="text-primary dark:text-sky-400">{selectedTag}</strong></span>}
+            Showing <span className="font-semibold text-gray-900">{filteredPubs.length}</span> of <span className="font-semibold text-gray-900">{publications.length}</span> publications
+            {selectedYear !== 'All Years' && <span> in <strong className="text-primary">{selectedYear}</strong></span>}
+            {selectedTag !== 'All Topics' && <span> · <strong className="text-primary">{selectedTag}</strong></span>}
           </p>
 
           {(selectedYear !== 'All Years' || selectedTag !== 'All Topics' || searchQuery) && (
             <button
               onClick={() => { setSelectedYear('All Years'); setSelectedTag('All Topics'); setSearchQuery(''); }}
-              className="text-primary dark:text-sky-400 hover:underline font-medium cursor-pointer text-xs"
+              className="text-primary hover:underline font-medium cursor-pointer text-xs"
             >
               Reset filters
             </button>
@@ -334,33 +328,33 @@ export default function Publications() {
 
       {/* ── PUBLICATIONS LISTING (Clean Academic Bibliography) ────────────────── */}
       {filteredPubs.length === 0 ? (
-        <div className="py-12 bg-gray-50/60 dark:bg-slate-900/70 rounded-lg border border-gray-200 dark:border-slate-800 text-center text-gray-500 dark:text-slate-400 font-sans">
-          <Filter className="w-10 h-10 stroke-1 mx-auto mb-3 text-gray-300 dark:text-slate-600" />
-          <h4 className="text-base font-semibold text-gray-700 dark:text-slate-200">No publications found</h4>
-          <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">Try selecting another year or topic filter, or search with different keywords.</p>
+        <div className="py-12 bg-white rounded-lg border border-gray-200 text-center text-gray-500 font-sans">
+          <Filter className="w-10 h-10 stroke-1 mx-auto mb-3 text-gray-300" />
+          <h4 className="text-base font-semibold text-gray-700">No publications found</h4>
+          <p className="text-xs text-gray-500 mt-1">Try selecting another year or topic filter, or search with different keywords.</p>
           <button
             onClick={() => { setSelectedYear('All Years'); setSelectedTag('All Topics'); setSearchQuery(''); }}
-            className="mt-4 px-4 py-2 bg-primary dark:bg-sky-600 text-white text-xs font-medium rounded hover:opacity-90 transition-opacity cursor-pointer"
+            className="mt-4 px-4 py-2 bg-primary text-white text-xs font-medium rounded hover:bg-primary/90 transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
         </div>
       ) : groupByYear && selectedYear === 'All Years' ? (
         /* Grouped by Year Bibliography */
-        <div className="space-y-8">
+        <div className="space-y-10">
           {groupedByYear.map(group => (
             <div key={String(group.year)}>
               {/* Clean Year Heading */}
-              <div className="flex items-baseline justify-between border-b border-gray-300 dark:border-slate-700 pb-2 mb-2">
-                <h3 className="font-display text-xl font-semibold text-primary dark:text-slate-100">
+              <div className="flex items-baseline justify-between border-b border-gray-300 pb-2 mb-2">
+                <h3 className="font-display text-xl font-semibold text-primary">
                   {group.year}
                 </h3>
-                <span className="font-mono text-xs text-gray-500 dark:text-slate-400">
+                <span className="font-mono text-xs text-gray-500">
                   {group.pubs.length} {group.pubs.length === 1 ? 'paper' : 'papers'}
                 </span>
               </div>
 
-              <div className="divide-y divide-gray-200/80 dark:divide-slate-800">
+              <div className="divide-y divide-gray-200/80">
                 {group.pubs.map((pub, idx) => (
                   <PublicationCard
                     key={pub.id}
@@ -378,7 +372,7 @@ export default function Publications() {
         </div>
       ) : (
         /* Flat List View */
-        <div className="divide-y divide-gray-200/80 dark:divide-slate-800 border-t border-b border-gray-200/80 dark:border-slate-800">
+        <div className="divide-y divide-gray-200/80 border-t border-b border-gray-200/80">
           {filteredPubs.map((pub, index) => (
             <PublicationCard
               key={pub.id}
@@ -420,22 +414,22 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
   return (
     <article className="py-4 space-y-1.5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h4 className="font-display text-base sm:text-lg font-semibold text-gray-900 dark:text-slate-100 leading-snug">
+        <h4 className="font-display text-base sm:text-lg font-semibold text-gray-900 leading-snug">
           {pub.title}
         </h4>
         {cites !== undefined && cites > 0 && (
-          <span className="font-mono text-xs text-gray-500 dark:text-slate-400 shrink-0">
+          <span className="font-mono text-xs text-gray-500 shrink-0">
             Cited by {cites}
           </span>
         )}
       </div>
 
-      <p className="font-sans text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+      <p className="font-sans text-xs sm:text-sm text-gray-600 leading-relaxed">
         {formatAuthors(pub.authors)}
       </p>
 
-      <p className="font-sans text-xs text-gray-500 dark:text-slate-400">
-        <span className="italic text-gray-700 dark:text-slate-300">{pub.venue}</span>
+      <p className="font-sans text-xs text-gray-500">
+        <span className="italic text-gray-700">{pub.venue}</span>
         {pub.year ? <span>, {pub.year}</span> : null}
       </p>
 
@@ -447,9 +441,9 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden bg-gray-50 dark:bg-slate-900 rounded p-4 border border-gray-200 dark:border-slate-800 text-xs text-gray-600 dark:text-slate-300 font-sans leading-relaxed mt-2"
+            className="overflow-hidden bg-gray-50 rounded p-4 border border-gray-200 text-xs text-gray-600 font-sans leading-relaxed mt-2"
           >
-            <span className="font-semibold text-gray-800 dark:text-slate-100 uppercase tracking-wider text-[10px] block mb-1">Abstract</span>
+            <span className="font-semibold text-gray-800 uppercase tracking-wider text-[10px] block mb-1">Abstract</span>
             <p>{pub.abstract}</p>
           </motion.div>
         )}
@@ -460,7 +454,7 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
         {pub.abstract && (
           <button
             onClick={() => setExpandedPub(expandedPub === pub.id ? null : pub.id)}
-            className="text-primary dark:text-sky-400 hover:underline font-medium cursor-pointer"
+            className="text-primary hover:underline font-medium cursor-pointer"
           >
             {expandedPub === pub.id ? 'Hide Abstract' : 'Abstract'}
           </button>
@@ -469,10 +463,10 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
         {pub.bibtex && (
           <button
             onClick={() => handleCopyBib(pub.id, pub.bibtex)}
-            className="text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-sky-400 transition-colors inline-flex items-center gap-1 cursor-pointer font-medium"
+            className="text-gray-600 hover:text-primary transition-colors inline-flex items-center gap-1 cursor-pointer font-medium"
           >
             {copiedPub === pub.id ? (
-              <><Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /><span className="text-emerald-600 dark:text-emerald-400">Copied</span></>
+              <><Check className="w-3 h-3 text-emerald-600" /><span className="text-emerald-600">Copied</span></>
             ) : (
               <><Copy className="w-3 h-3" /><span>BibTeX</span></>
             )}
@@ -484,7 +478,7 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
             href={`https://doi.org/${pub.doi}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-sky-400 inline-flex items-center gap-1 font-medium"
+            className="text-gray-600 hover:text-primary inline-flex items-center gap-1 font-medium"
           >
             DOI <ExternalLink className="w-3 h-3" />
           </a>
@@ -495,7 +489,7 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
             href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-sky-400 inline-flex items-center gap-1 font-medium"
+            className="text-gray-600 hover:text-primary inline-flex items-center gap-1 font-medium"
           >
             PDF <ExternalLink className="w-3 h-3" />
           </a>
@@ -506,7 +500,7 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
             href={scholarLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-500 dark:text-slate-400 hover:text-primary dark:hover:text-sky-400 inline-flex items-center gap-1"
+            className="text-gray-500 hover:text-primary inline-flex items-center gap-1"
           >
             Scholar <ExternalLink className="w-3 h-3" />
           </a>

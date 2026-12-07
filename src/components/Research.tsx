@@ -4,41 +4,41 @@ export default function Research() {
   const { projects: researchProjects } = usePortfolioData();
 
   return (
-    <section id="research" className="scroll-mt-20 py-12 border-b border-gray-200 dark:border-slate-800 px-6 md:px-12 max-w-4xl mx-auto">
+    <section id="research" className="scroll-mt-24 py-16 border-b border-gray-200/80 px-6 md:px-16 max-w-[1200px] mx-auto">
       {/* Section Header */}
-      <div className="mb-8 border-b border-gray-200 dark:border-slate-800 pb-4">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold text-primary dark:text-slate-100">
+      <div className="mb-10 border-b border-gray-200 pb-4">
+        <h2 className="font-display text-3xl font-semibold text-primary">
           Research
         </h2>
-        <p className="font-sans text-xs text-gray-500 dark:text-slate-400 uppercase tracking-wider font-medium mt-1">
+        <p className="font-sans text-xs text-gray-500 uppercase tracking-wider font-medium mt-1.5">
           Selected Projects &amp; System Architecture
         </p>
       </div>
 
       {/* Research Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         {researchProjects.map((project) => (
           <article
             key={project.id}
-            className="bg-gray-50/60 dark:bg-slate-900/70 border border-gray-200 dark:border-slate-800 rounded-lg p-5 flex flex-col justify-start"
+            className="bg-white border border-gray-200 rounded-lg p-6 flex flex-col justify-start"
           >
-            <span className="text-primary/80 dark:text-sky-400 font-sans text-[10px] font-semibold uppercase tracking-wider mb-1.5">
+            <span className="text-primary/80 font-sans text-[11px] font-semibold uppercase tracking-wider mb-2">
               {project.category}
             </span>
-            <h3 className="font-display text-lg font-bold text-primary dark:text-slate-100 mb-2.5 leading-snug">
+            <h3 className="font-display text-xl font-bold text-primary mb-3 leading-snug">
               {project.title}
             </h3>
-            <p className="font-sans text-xs text-gray-600 dark:text-slate-300 mb-5 leading-relaxed">
+            <p className="font-sans text-sm text-gray-600 mb-6 leading-relaxed">
               {project.description}
             </p>
 
-            <div className="space-y-3.5 pt-4 border-t border-gray-200 dark:border-slate-800 mt-auto">
+            <div className="space-y-4 pt-5 border-t border-gray-100 mt-auto">
               {project.highlights.map((hl, idx) => (
-                <div key={idx} className="border-l-2 border-primary/25 dark:border-sky-500/40 pl-3 py-0.5">
-                  <h4 className="font-sans font-semibold text-xs text-gray-900 dark:text-slate-100">
+                <div key={idx} className="border-l-2 border-primary/25 pl-3.5 py-0.5">
+                  <h4 className="font-sans font-semibold text-xs text-gray-900">
                     {hl.version}
                   </h4>
-                  <p className="font-sans text-xs text-gray-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                  <p className="font-sans text-xs text-gray-600 mt-0.5 leading-relaxed">
                     {hl.description}
                   </p>
                 </div>
