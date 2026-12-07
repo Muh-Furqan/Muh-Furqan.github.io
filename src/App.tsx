@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import Header from './components/Header';
-import Hero from './components/Hero';
+import Sidebar from './components/Sidebar';
 import About from './components/About';
 import Research from './components/Research';
 import Publications from './components/Publications';
@@ -15,7 +14,6 @@ import { PortfolioDataProvider } from './context/PortfolioDataContext';
 export default function App() {
   const [isCVOpen, setIsCVOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [isBioExpanded, setIsBioExpanded] = useState(false);
   const [route, setRoute] = useState(window.location.hash);
 
   useEffect(() => {
@@ -25,14 +23,6 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
-
-  const handleReadBio = () => {
-    setIsBioExpanded(true);
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   const isAdminRoute =
     route === '#/furqan-secret-portal' ||
@@ -47,51 +37,43 @@ export default function App() {
       {isAdminRoute ? (
         <AdminPage />
       ) : (
-        <div className="min-h-screen bg-[#fcfcfb] text-[#1f2937] antialiased">
-          {/* Top Navigation Bar */}
-          <Header 
-            onOpenCV={() => setIsCVOpen(true)} 
+        <div className="min-h-screen bg-[#fcfcfb] dark:bg-[#0d1117] text-[#1f2937] dark:text-slate-200 antialiased transition-colors duration-200">
+          {/* Fixed Left Sidebar (Desktop) & Mobile Drawer */}
+          <Sidebar
+            onOpenCV={() => setIsCVOpen(true)}
             onOpenContact={() => setIsContactOpen(true)}
+            currentRoute={route}
           />
 
-          {/* Main Content Area */}
-          <main className="relative">
-            {isBlogRoute ? (
-              <BlogPage />
-            ) : (
-              <>
-                {/* Hero Banner Section */}
-                <Hero onReadBio={handleReadBio} />
+          {/* Main Reading Column */}
+          <div className="lg:pl-72 flex flex-col min-h-screen">
+            <main className="flex-grow pt-16 lg:pt-8">
+              {isBlogRoute ? (
+                <BlogPage />
+              ) : (
+                <>
+                  <About isBioExpandedByDefault={false} />
+                  <Research />
+                  <Publications />
+                  <Skills />
+                </>
+              )}
+            </main>
 
-                {/* Biography / About Section */}
-                <About isBioExpandedByDefault={isBioExpanded} />
-
-                {/* Research Projects */}
-                <Research />
-
-                {/* Scientific literature & Citations graphs */}
-                <Publications />
-
-                {/* Expertise categorizations */}
-                <Skills />
-              </>
-            )}
-          </main>
-
-          {/* Footer information bar */}
-          <Footer 
-            onOpenCV={() => setIsCVOpen(true)} 
-            onOpenContact={() => setIsContactOpen(true)} 
-          />
+            <Footer
+              onOpenCV={() => setIsCVOpen(true)}
+              onOpenContact={() => setIsContactOpen(true)}
+            />
+          </div>
 
           {/* Floating Interactive Modals */}
-          <CVModal 
-            isOpen={isCVOpen} 
-            onClose={() => setIsCVOpen(false)} 
+          <CVModal
+            isOpen={isCVOpen}
+            onClose={() => setIsCVOpen(false)}
           />
-          <ContactModal 
-            isOpen={isContactOpen} 
-            onClose={() => setIsContactOpen(false)} 
+          <ContactModal
+            isOpen={isContactOpen}
+            onClose={() => setIsContactOpen(false)}
           />
         </div>
       )}
