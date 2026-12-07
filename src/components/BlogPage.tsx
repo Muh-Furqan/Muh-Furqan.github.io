@@ -43,8 +43,8 @@ export default function BlogPage() {
         </p>
       </header>
 
-      {/* Under Construction Notice */}
-      <div className="bg-gray-50/70 dark:bg-slate-900/70 border border-gray-200 dark:border-slate-800 rounded-lg p-7 mb-10 space-y-3">
+      {/* Under Construction Notice (Clean Borderless Academic Style) */}
+      <div className="border-l-2 border-primary dark:border-sky-400 pl-5 py-1 mb-10 space-y-2">
         <p className="font-mono text-xs uppercase tracking-wider text-primary dark:text-sky-400 font-semibold">
           In Construction
         </p>
@@ -57,25 +57,24 @@ export default function BlogPage() {
       </div>
 
       {/* Planned Topics */}
-      <div>
-        <h3 className="font-sans text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-5">
+      <div className="border-t border-gray-200 dark:border-slate-800 pt-6">
+        <h3 className="font-sans text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-4">
           Planned Topics
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="divide-y divide-gray-200 dark:divide-slate-800">
           {plannedTopics.map((topic) => {
             const Icon = topic.icon;
             return (
-              <div
-                key={topic.title}
-                className="bg-gray-50/60 dark:bg-slate-900/70 border border-gray-200 dark:border-slate-800 rounded-lg p-5 space-y-2"
-              >
-                <Icon className="w-4 h-4 text-primary dark:text-sky-400" />
-                <h4 className="font-sans text-sm font-semibold text-gray-900 dark:text-slate-100">
-                  {topic.title}
-                </h4>
-                <p className="font-sans text-xs text-gray-600 dark:text-slate-400 leading-relaxed">
-                  {topic.description}
-                </p>
+              <div key={topic.title} className="py-3.5 flex items-start gap-3">
+                <Icon className="w-4 h-4 text-primary dark:text-sky-400 mt-0.5 shrink-0" />
+                <div>
+                  <h4 className="font-sans text-sm font-semibold text-gray-900 dark:text-slate-100">
+                    {topic.title}
+                  </h4>
+                  <p className="font-sans text-xs text-gray-600 dark:text-slate-400 leading-relaxed mt-0.5">
+                    {topic.description}
+                  </p>
+                </div>
               </div>
             );
           })}

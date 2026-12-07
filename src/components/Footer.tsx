@@ -70,7 +70,7 @@ export default function Footer({ onOpenCV, onOpenContact }: FooterProps) {
 
           <button
             onClick={onOpenCV}
-            className="bg-primary dark:bg-sky-600 text-white px-3.5 py-1.5 rounded font-sans text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
+            className="text-primary dark:text-sky-400 hover:underline font-sans text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             CV

@@ -15,35 +15,31 @@ export default function Research() {
         </p>
       </div>
 
-      {/* Research Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+      {/* Research Projects List (Clean Academic Style, No SaaS Boxes) */}
+      <div className="divide-y divide-gray-200 dark:divide-slate-800">
         {researchProjects.map((project) => (
-          <article
-            key={project.id}
-            className="bg-gray-50/60 dark:bg-slate-900/70 border border-gray-200 dark:border-slate-800 rounded-lg p-5 flex flex-col justify-start"
-          >
-            <span className="text-primary/80 dark:text-sky-400 font-sans text-[10px] font-semibold uppercase tracking-wider mb-1.5">
-              {project.category}
-            </span>
-            <h3 className="font-display text-lg font-bold text-primary dark:text-slate-100 mb-2.5 leading-snug">
-              {project.title}
-            </h3>
-            <p className="font-sans text-xs text-gray-600 dark:text-slate-300 mb-5 leading-relaxed">
+          <article key={project.id} className="py-6 first:pt-0 last:pb-0 space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-display text-xl font-bold text-primary dark:text-slate-100">
+                {project.title}
+              </h3>
+              <span className="font-sans text-xs text-gray-500 dark:text-slate-400">
+                {project.category}
+              </span>
+            </div>
+
+            <p className="font-sans text-sm text-gray-700 dark:text-slate-300 leading-relaxed">
               {project.description}
             </p>
 
-            <div className="space-y-3.5 pt-4 border-t border-gray-200 dark:border-slate-800 mt-auto">
+            <ul className="space-y-1.5 pl-5 list-disc text-xs text-gray-600 dark:text-slate-400 font-sans">
               {project.highlights.map((hl, idx) => (
-                <div key={idx} className="border-l-2 border-primary/25 dark:border-sky-500/40 pl-3 py-0.5">
-                  <h4 className="font-sans font-semibold text-xs text-gray-900 dark:text-slate-100">
-                    {hl.version}
-                  </h4>
-                  <p className="font-sans text-xs text-gray-600 dark:text-slate-400 mt-0.5 leading-relaxed">
-                    {hl.description}
-                  </p>
-                </div>
+                <li key={idx} className="leading-relaxed">
+                  <strong className="text-gray-900 dark:text-slate-200 font-semibold">{hl.version}:</strong>{' '}
+                  {hl.description}
+                </li>
               ))}
-            </div>
+            </ul>
           </article>
         ))}
       </div>

@@ -162,9 +162,9 @@ export default function Publications() {
         </div>
       </div>
 
-      {/* Citation Summary & Chart */}
-      <div className="bg-gray-50/60 dark:bg-slate-900/70 border border-gray-200 dark:border-slate-800 rounded-lg p-5 mb-8 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-slate-800 pb-3">
+      {/* Citation Summary & Chart (Clean Borderless Academic Style) */}
+      <div className="border-b border-gray-200 dark:border-slate-800 pb-6 mb-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h3 className="font-display text-base font-semibold text-primary dark:text-slate-100">
             Citations Over Time
           </h3>
@@ -179,12 +179,12 @@ export default function Publications() {
           </div>
         </div>
 
-        <div className="h-[160px] w-full font-mono text-xs select-none">
+        <div className="h-[150px] w-full font-mono text-xs select-none">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={citationData} margin={{ top: 8, right: 10, left: -25, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorCitations" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%"  stopColor="#3b82f6" stopOpacity={0.22}/>
+                  <stop offset="5%"  stopColor="#3b82f6" stopOpacity={0.18}/>
                   <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
                 </linearGradient>
               </defs>
@@ -193,7 +193,7 @@ export default function Publications() {
               <YAxis tickLine={false} axisLine={false} stroke="#64748b" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#181c1e', borderRadius: '4px', border: 'none',
+                  backgroundColor: '#181c1e', borderRadius: '2px', border: 'none',
                   color: '#f3f4f6', fontFamily: 'monospace', fontSize: '11px'
                 }}
                 itemStyle={{ color: '#adc7f7' }}
@@ -206,13 +206,13 @@ export default function Publications() {
         </div>
       </div>
 
-      {/* ── SEARCH & MULTI-FILTER CONTROL BAR ─────────────────────────────────── */}
-      <div className="space-y-4 mb-8 bg-gray-50/70 dark:bg-slate-900/70 p-4 rounded-lg border border-gray-200 dark:border-slate-800">
+      {/* ── SEARCH & FILTER CONTROLS (Minimal, Unboxed) ─────────────────────── */}
+      <div className="space-y-3 mb-8 pb-4 border-b border-gray-200 dark:border-slate-800">
         
         {/* Row 1: Search Input + Sort + Group Toggle */}
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="relative flex-grow">
-            <Search className="absolute left-3.5 top-3 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-2.5 w-4 h-4 text-gray-400" />
             <input
               id="pub-search"
               name="pub-search"
@@ -220,21 +220,20 @@ export default function Publications() {
               placeholder="Search by paper title, co-author, venue, or keywords…"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-slate-700 rounded-md focus:outline-none focus:border-primary dark:focus:border-sky-400 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 font-sans"
+              className="w-full pl-9 pr-3 py-1.5 border border-gray-300 dark:border-slate-700 focus:outline-none focus:border-primary dark:focus:border-sky-400 text-sm bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-100 font-sans"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 text-xs font-sans">
             {/* Sort Selector */}
-            <div className="flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 px-3 py-2 rounded-md text-xs font-medium text-gray-700 dark:text-slate-200">
+            <div className="flex items-center gap-1.5 border border-gray-300 dark:border-slate-700 px-2.5 py-1.5 bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-200">
               <ArrowUpDown className="w-3.5 h-3.5 text-gray-500 dark:text-slate-400" />
-              <span className="text-gray-500 dark:text-slate-400">Sort:</span>
               <select
                 id="pub-sort"
                 name="pub-sort"
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as any)}
-                className="bg-transparent focus:outline-none font-semibold text-gray-800 dark:text-slate-100 cursor-pointer"
+                className="bg-transparent focus:outline-none font-medium text-gray-800 dark:text-slate-100 cursor-pointer"
               >
                 <option value="newest" className="dark:bg-slate-800">Newest First</option>
                 <option value="cited" className="dark:bg-slate-800">Most Cited</option>
@@ -246,11 +245,7 @@ export default function Publications() {
             {/* Group by Year View Mode Toggle */}
             <button
               onClick={() => setGroupByYear(!groupByYear)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
-                groupByYear
-                  ? 'bg-primary dark:bg-sky-600 text-white border-primary dark:border-sky-600'
-                  : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700'
-              }`}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-200 hover:text-primary dark:hover:text-sky-400 transition-colors cursor-pointer font-medium"
               title="Toggle timeline grouping by year"
             >
               {groupByYear ? <Layers className="w-3.5 h-3.5" /> : <Grid className="w-3.5 h-3.5" />}
@@ -259,40 +254,33 @@ export default function Publications() {
           </div>
         </div>
 
-        {/* Row 2: Year Selector Buttons (wraps cleanly, never clipped) */}
-        <div className="pt-2 border-t border-gray-200/70 dark:border-slate-800">
-          <div className="flex flex-wrap items-center gap-1.5 font-sans text-xs">
-            <span className="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mr-1">
-              Year:
-            </span>
-            {yearsList.map(y => {
-              const count = y === 'All Years' ? publications.length : (yearCounts[y] || 0);
-              const isActive = selectedYear === y;
-              return (
-                <button
-                  key={y}
-                  onClick={() => setSelectedYear(y)}
-                  className={`px-2.5 py-1 rounded font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs ${
-                    isActive
-                      ? 'bg-primary dark:bg-sky-600 text-white'
-                      : 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white'
-                  }`}
-                >
-                  <span>{y}</span>
-                  <span className={`text-[10px] font-mono ${
-                    isActive ? 'text-white/80' : 'text-gray-400 dark:text-slate-500'
-                  }`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Row 2: Year Selector Links */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs pt-1">
+          <span className="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
+            Year:
+          </span>
+          {yearsList.map(y => {
+            const count = y === 'All Years' ? publications.length : (yearCounts[y] || 0);
+            const isActive = selectedYear === y;
+            return (
+              <button
+                key={y}
+                onClick={() => setSelectedYear(y)}
+                className={`cursor-pointer transition-colors ${
+                  isActive
+                    ? 'text-primary dark:text-sky-400 font-bold underline underline-offset-4'
+                    : 'text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-white'
+                }`}
+              >
+                {y} ({count})
+              </button>
+            );
+          })}
         </div>
 
-        {/* Row 3: Topic / Tag Filter Buttons (wraps cleanly, never clipped) */}
-        <div className="pt-2 border-t border-gray-200/70 dark:border-slate-800 flex flex-wrap items-center gap-1.5 font-sans text-xs">
-          <span className="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider mr-1">
+        {/* Row 3: Topic / Tag Filter Links */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs">
+          <span className="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
             Topic:
           </span>
           {tagsList.map(t => {
@@ -301,10 +289,10 @@ export default function Publications() {
               <button
                 key={t}
                 onClick={() => setSelectedTag(t)}
-                className={`px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
+                className={`cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-primary dark:bg-sky-600 text-white'
-                    : 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white'
+                    ? 'text-primary dark:text-sky-400 font-bold underline underline-offset-4'
+                    : 'text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-white'
                 }`}
               >
                 {t}
@@ -313,7 +301,7 @@ export default function Publications() {
           })}
         </div>
 
-        {/* Result Counter & Active Filter Pills */}
+        {/* Result Counter & Reset */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-sans text-gray-500 dark:text-slate-400">
           <p>
             Showing <span className="font-semibold text-gray-900 dark:text-slate-100">{filteredPubs.length}</span> of <span className="font-semibold text-gray-900 dark:text-slate-100">{publications.length}</span> publications
