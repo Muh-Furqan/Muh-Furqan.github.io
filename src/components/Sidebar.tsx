@@ -68,6 +68,7 @@ export default function Sidebar({ onOpenCV, onOpenContact, currentRoute }: Sideb
   const navLinks = [
     { name: 'About', href: '#/about' },
     { name: 'Research', href: '#/research' },
+    { name: 'Projects', href: '#/projects' },
     { name: 'Publications', href: '#/publications' },
     { name: 'Expertise', href: '#/expertise' },
     { name: 'Blog', href: '#/blog' }

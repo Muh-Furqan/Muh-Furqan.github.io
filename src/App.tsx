@@ -9,6 +9,7 @@ import CVModal from './components/CVModal';
 import ContactModal from './components/ContactModal';
 import AdminPage from './components/AdminPage';
 import BlogPage from './components/BlogPage';
+import ProjectsPage from './components/ProjectsPage';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
 
 export default function App() {
@@ -35,6 +36,9 @@ export default function App() {
       case '#/research':
       case '#research':
         return <Research />;
+      case '#/projects':
+      case '#projects':
+        return <ProjectsPage />;
       case '#/publications':
       case '#publications':
         return <Publications />;
