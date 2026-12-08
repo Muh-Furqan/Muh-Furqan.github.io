@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muh-furqan.github.io/sitemap.xml
