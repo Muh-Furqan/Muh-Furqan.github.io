@@ -1,465 +1,344 @@
 {
-  "lastUpdated": "2026-11-11T01:05:16.797761+00:00",
-  "scholarUser": "0BpWFwMAAAAJ",
+  "lastUpdated": "2026-12-13T15:37:09.659578+00:00",
+  "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 115,
-    "hIndex": 6,
+    "totalCitations": 87,
+    "hIndex": 5,
     "i10Index": 4,
-    "totalPapers": 31
+    "totalPapers": 23
   },
   "citationChart": [
     {
-      "year": "2020",
-      "citations": 1,
-      "papers": 0
-    },
-    {
-      "year": "2021",
-      "citations": 0,
-      "papers": 0
-    },
-    {
       "year": "2022",
-      "citations": 3,
+      "citations": 33,
       "papers": 4
     },
     {
       "year": "2023",
-      "citations": 30,
-      "papers": 19
+      "citations": 40,
+      "papers": 13
     },
     {
       "year": "2024",
-      "citations": 17,
-      "papers": 4
+      "citations": 7,
+      "papers": 2
     },
     {
       "year": "2025",
-      "citations": 34,
+      "citations": 6,
       "papers": 2
     },
     {
       "year": "2026",
-      "citations": 27,
-      "papers": 1
+      "citations": 1,
+      "papers": 2
     }
   ],
   "publications": [
     {
-      "title": "Penerapan Teknologi QR Code Pada Sistem Informasi Parkir Berbasis Android",
-      "authors": "AAMS , Mushaf, Muhammad Furqan Rasyid, Andrew Ridow Johanis M, Akbar Bahtiar",
-      "venue": "E-JURNAL JUSITI: Jurnal Sistem Informasi dan Teknologi Informasi 12 (1), 100-110",
-      "year": 2023,
-      "citedByCount": 17,
-      "tags": [
-        "Research"
-      ],
       "id": "pub-1",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:Se3iqnhoufwC"
-    },
-    {
-      "title": "Sistem Perhitungan Jumlah Kendaraan Berbasis Computer Vision",
-      "authors": "AAM Suradi, MF Rasyid, N Nasaruddin",
-      "venue": "SISITI: Seminar Ilmiah Sistem Informasi dan Teknologi Informasi 11 (1), 89-97",
-      "year": 2022,
-      "citedByCount": 12,
-      "tags": [
-        "Computer Vision"
-      ],
-      "id": "pub-2",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:9yKSN-GCB0IC"
-    },
-    {
-      "title": "Prediksi penyebaran Sub Varian omicron di Indonesia menggunakan Machine Learning",
-      "authors": "MF Rasyid, D Imran, AA Mahersatillah",
-      "venue": "SISITI: Seminar Ilmiah Sistem Informasi dan Teknologi Informasi 11 (1), 1-7",
-      "year": 2022,
-      "citedByCount": 11,
-      "tags": [
-        "Machine Learning"
-      ],
-      "id": "pub-3",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:d1gkVwhDpl0C"
-    },
-    {
-      "title": "Sistem deteksi kantuk pengemudi mobil berdasarkan analisis rasio mata menggunakan computer vision",
-      "authors": "AAM Suradi, S Alam, MF Rasyid, I Djafar, UD Makassar, ...",
-      "venue": "JUKI J. Komput. dan Inform 2, 222-230",
-      "year": 2023,
-      "citedByCount": 10,
-      "tags": [
-        "Eye Tracking",
-        "Computer Vision"
-      ],
-      "id": "pub-4",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:ZeXyd9-uunAC"
-    },
-    {
-      "title": "Early Detection of Health Kindergarten Student at School Using Image Processing Technology",
-      "authors": "M Rasyid, Z Zainuddin, A Andani",
-      "venue": "1st International Conference on Science and Technology, ICOST 2019",
-      "year": 2019,
-      "citedByCount": 9,
-      "tags": [
-        "Computer Vision"
-      ],
-      "id": "pub-5",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:u5HHmVD_uO8C"
-    },
-    {
-      "title": "Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
-      "authors": "AAM Suradi, MF Rasyid, M Mushaf, M Rizal",
-      "venue": "SISITI: Seminar Ilmiah Sistem Informasi dan Teknologi Informasi 12 (1), 19-26",
-      "year": 2023,
-      "citedByCount": 7,
-      "tags": [
-        "Eye Tracking",
-        "Computer Vision"
-      ],
-      "id": "pub-7",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:zYLM7Y9cAGgC"
-    },
-    {
-      "title": "Desain dan Implementasi Sistem Pemantauan Polusi Udara Berbasis Android Real-Time di SMKS Darul Ulum Layoa Bantaeng: Design and Implementation of A Real-Time Air Pollution …",
-      "authors": "M Rizal, A Arifin, MF Rasyid, AAM Suradi, A Bahtiar",
-      "venue": "MALCOM: Indonesian Journal of Machine Learning and Computer Science 3 (2)",
-      "year": 2023,
-      "citedByCount": 6,
-      "tags": [
-        "Machine Learning"
-      ],
-      "id": "pub-6",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:3fE2CSJIrl8C"
-    },
-    {
-      "title": "Comparison Of LBPH, Fisherface, and PCA For Facial Expression Recognition of Kindergarten Student",
-      "authors": "MF Rasyid",
-      "venue": "International Journal Education and Computer Studies (IJECS) 2 (1), 19-26",
-      "year": 2022,
-      "citedByCount": 6,
-      "tags": [
-        "Education"
-      ],
-      "id": "pub-8",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:u-x6o8ySG0sC"
-    },
-    {
-      "title": "Comparison of SVM and Gradient Boosting with PCA for Website Phising Detection",
-      "authors": "NA Syam, N Arifin, W Firgiawan, MF Rasyid",
-      "venue": "Jurnal Teknik Informatika (Jutif) 6 (2), 691-708",
-      "year": 2025,
-      "citedByCount": 5,
-      "tags": [
-        "Computer Vision",
-        "Machine Learning"
-      ],
-      "id": "pub-9",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:4JMBOYKVnBMC"
-    },
-    {
-      "title": "Leaf Disease Detection in Tomato Plants using Xception Model in Convolutional Neural Network Method",
-      "authors": "N Arifin, J Rusman, MF Rasyid",
-      "venue": "Jurnal Teknik Informatika (Jutif) 5 (2), 571-577",
-      "year": 2024,
-      "citedByCount": 5,
-      "tags": [
-        "Computer Vision",
-        "Machine Learning"
-      ],
-      "id": "pub-10",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:HDshCWvjkbEC"
-    },
-    {
-      "title": "Pelatihan teknologi informasi pada kantor kelurahan Barrang Caddi Kepulauan Sangkarrang",
-      "authors": "N Aini, E Hasmin, H Heriadi, I Samsie, S Aisa, MF Rasyid, S Piu, ...",
-      "venue": "ABSYARA: Jurnal Pengabdian Pada Masyarakat 4 (1), 123-130",
-      "year": 2023,
-      "citedByCount": 5,
-      "tags": [
-        "Education"
-      ],
-      "id": "pub-12",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:hqOjcs7Dif8C"
-    },
-    {
-      "title": "Horticulture Smart Farming For Enhanced Efficiency In Industry 4.0 Performance",
-      "authors": "N Arifin, CN Insani, M Milasari, MF Rasyid",
-      "venue": "Jurnal Teknik Informatika (Jutif) 5 (5), 1405-1412",
-      "year": 2024,
-      "citedByCount": 4,
-      "tags": [
-        "IoT"
-      ],
-      "id": "pub-11",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:e5wmG9Sq2KIC"
-    },
-    {
-      "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
-      "authors": "MS Mustafa, K Aryasa, MF Rasyid",
-      "venue": "Room of Civil Society Development 2 (4), 115-129",
-      "year": 2023,
-      "citedByCount": 3,
-      "tags": [
-        "Education"
-      ],
-      "id": "pub-13",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:Y0pCki6q_DkC"
-    },
-    {
-      "title": "Menghitung Akurasi Sistem Deteksi Masker Berdasarkan Arah Pandangan Kepala Objek",
-      "authors": "F Rasyid, MS Mustafa, AAM Suvardi",
-      "venue": "CSRID (Computer Science Research and Its Development Journal) 14 (3), 203-214",
-      "year": 2022,
-      "citedByCount": 3,
-      "tags": [
-        "Computer Vision"
-      ],
-      "id": "pub-14",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:2osOgNQ5qMEC"
-    },
-    {
-      "title": "EyeWise: A Nudge Theory-Based Approach to Enhancing Blink Behavior in Computer Users",
-      "authors": "MF Rasyid, T Matsui, Y Matsuda, H Suwa, K Yasumoto",
-      "venue": "Academic Publication",
-      "year": 2024,
-      "citedByCount": 2,
-      "tags": [
-        "Eye Tracking",
-        "HCI"
-      ],
-      "id": "pub-22",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:R3hNpaxXUhUC"
-    },
-    {
-      "title": "Introduction Internet of Things Design for Students in SMKs Darul Ulum Layoa Bantaeng",
-      "authors": "MF Rasyid, M Rizal, W Musu",
-      "venue": "ETHOS: Jurnal Penelitian dan Pengabdian kepada Masyarakat 11 (2), 113-124",
-      "year": 2023,
-      "citedByCount": 2,
-      "tags": [
-        "IoT"
-      ],
-      "id": "pub-20",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:WF5omc3nYNoC"
-    },
-    {
-      "title": "A machine learning approach to eye blink detection in low-light videos",
-      "authors": "MF Rasyid, M Rizal, W Musu, MS Hadis",
-      "venue": "Jurnal Teknik Informatika (Jutif) 4 (3), 619-626",
-      "year": 2023,
-      "citedByCount": 2,
-      "tags": [
-        "Eye Tracking",
-        "Computer Vision",
-        "Machine Learning"
-      ],
-      "id": "pub-16",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:MXK_kJrjxJIC"
-    },
-    {
-      "title": "Python Model Predicts Covid-19 Cases since Omicron in Indonesia",
-      "authors": "MF Rasyid",
-      "venue": "Jurnal CoreIT 9 (1), 1-6",
-      "year": 2023,
-      "citedByCount": 2,
-      "tags": [
-        "Machine Learning"
-      ],
-      "id": "pub-17",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:_FxGoFyzp5QC"
-    },
-    {
-      "title": "Sistem Informasi Penyewaan Mobil Berbasis Web Pada CV Relis Jaya Rajasa",
-      "authors": "M Mushaf, AA Mahersatillah, MF Rasyid, IY Dewi",
-      "venue": "SISITI: Seminar Ilmiah Sistem Informasi dan Teknologi Informasi 12 (1), 12-18",
-      "year": 2023,
-      "citedByCount": 2,
-      "tags": [
-        "Research"
-      ],
-      "id": "pub-18",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:UeHWp8X0CEIC"
-    },
-    {
-      "title": "Utilization of Telegram application As an Information Media Face Mask Detection Result",
-      "authors": "MF Rasyid, AAM Suradi, A Arifin, M Rizal, M Mushaf",
-      "venue": "Sistemasi: Jurnal Sistem Informasi 12 (1), 89-97",
-      "year": 2023,
-      "citedByCount": 2,
-      "tags": [
-        "Computer Vision"
-      ],
-      "id": "pub-19",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:qjMakFHDy7sC"
-    },
-    {
-      "title": "Context-Aware Adaptive Blink Monitoring and Feedback for Supporting Healthy Blinking During Screen Use",
-      "authors": "Muhammad Furqan Rasyid, Tomokazu Matsui, Yuki Matsuda, Hirohiko Suwa, Keiichi Yasumoto",
-      "venue": "Sensors and Materials, Vol. 38, No. 8, pp. 5051–5070",
+      "title": "A Framework for Context-Aware Blink Interventions to Mitigate Digital Eye Strain",
+      "authors": "Rasyid, M",
+      "venue": "Institutional Repositories DataBase (IRDB)",
       "year": 2026,
       "citedByCount": 0,
       "tags": [
-        "HCI",
-        "Eye Tracking",
-        "Digital Wellbeing",
-        "Adaptive Systems"
-      ],
-      "id": "pub-sam-2026",
-      "doi": "10.18494/SAM6137",
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:JV2RwH3_ST0C"
-    },
-    {
-      "title": "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use",
-      "authors": "MF Rasyid, T Matsui, Y Matsuda, H Suwa, K Yasumoto",
-      "venue": "2025 Fifteenth International Conference on Mobile Computing and Ubiquitous …",
-      "year": 2025,
-      "citedByCount": 0,
-      "tags": [
-        "Eye Tracking"
-      ],
-      "id": "pub-21",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:bEWYMUwI8FkC"
-    },
-    {
-      "title": "EyeWise: A Nudge Theory-Based Approach to Enhancing Blink Behavior in Computer Users",
-      "authors": "MF Rasyid, T Matsui, Y Matsuda, H Suwa, K Yasumoto",
-      "venue": "Academic Publication",
-      "year": 2024,
-      "citedByCount": 0,
-      "tags": [
-        "Eye Tracking",
         "HCI"
       ],
-      "id": "pub-22",
       "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:R3hNpaxXUhUC"
+      "openAlexId": "W7250597134"
     },
     {
-      "title": "SOSIALISASI LITERASI DIGITAL PADA PELAKU UMKM DI PULAU KODINGARENG MENUJU â€ œUMKM NAIK KELAS, UMKM GO DIGITALâ€",
-      "authors": "SW Piu, M Rizal, A Arifin, AAM Suradi, MF Rasyid, I Djafar, A Akhriana, ...",
-      "venue": "Dedikasi: Jurnal Pengabdian Kepada Masyarakat 3 (2), 180-187",
-      "year": 2023,
-      "citedByCount": 0,
+      "id": "pub-2",
+      "title": "Context-aware Adaptive Blink Monitoring and Feedback for Supporting Healthy Blinking during Screen Use",
+      "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
+      "venue": "Sensors and Materials",
+      "year": 2026,
+      "citedByCount": 1,
       "tags": [
-        "Education"
-      ],
-      "id": "pub-23",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:0EnyYjriUFMC"
-    },
-    {
-      "title": "Deteksi mata di video smartphone menggunakan Mediapipe Python.",
-      "authors": "A Rasyid, M. F., Mustafa, M. S., Suradi, A. A. M., Rizal, M., Mushaf, M ...",
-      "venue": "JOINTECS (Journal of Information Technology and Computer Science) 2 (8)",
-      "year": 2023,
-      "citedByCount": 0,
-      "tags": [
-        "Eye Tracking",
+        "HCI",
         "Computer Vision"
       ],
-      "id": "pub-24",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:isC4tDSrTZIC"
+      "doi": "10.18494/sam6137",
+      "openAlexId": "W7211951964"
     },
     {
-      "title": "Aplikasi Pengolahan Citra: Kombinasi Edge Detection dan LBPH (Local Binary Pattern Histogram) Untuk Pengenalan Daun Herbal",
-      "authors": "MF Rasyid, MS Mustafa",
-      "venue": "DoubleClick: Journal of Computer and Information Technology 6 (2), 83-90",
-      "year": 2023,
-      "citedByCount": 0,
-      "tags": [
-        "Computer Vision"
-      ],
-      "id": "pub-25",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:IjCSPb-OGe4C"
-    },
-    {
-      "title": "Perancangan Sistem Absensi Lapangan Berbasis Web Pada PT. Entolu Buana Mandiri",
-      "authors": "I Djafar, I Irsal, MF Rasyid, SR Arifin",
-      "venue": "SISITI: Seminar Ilmiah Sistem Informasi dan Teknologi Informasi 12 (1), 125-134",
-      "year": 2023,
-      "citedByCount": 0,
+      "id": "pub-3",
+      "title": "Context-Aware Adaptive Feedback for Maintaining Healthy Blink Rates During Screen Use",
+      "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
+      "venue": "International Conference on Mobile Computing and Ubiquitous Network (ICMU)",
+      "year": 2025,
+      "citedByCount": 1,
       "tags": [
         "Research"
       ],
-      "id": "pub-26",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:Tyk-4Ss8FVUC"
+      "doi": "10.23919/icmu65253.2025.11219118",
+      "openAlexId": "W4415970230"
     },
     {
-      "title": "Prosiding; Sistem Informasi Penyewaan Mobil Berbasis Web Pada CV Relis Jaya Rajasa",
-      "authors": "MT Mushaf, MF Rasyid, IY Dewi, AA Mahersatillah",
-      "venue": "P3M Universitas DIPA Makassar",
-      "year": 2023,
-      "citedByCount": 0,
+      "id": "pub-4",
+      "title": "Comparison of SVM and Gradient Boosting with PCA for Website Phising Detection",
+      "authors": "Syam, N; Arifin, N; Firgiawan, W; Rasyid, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2025,
+      "citedByCount": 5,
       "tags": [
-        "Research"
+        "Machine Learning",
+        "Pattern Recognition"
       ],
-      "id": "pub-27",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:mB3voiENLucC"
+      "doi": "10.52436/1.jutif.2025.6.2.4344",
+      "openAlexId": "W4410467881"
     },
     {
-      "title": "Prosiding; Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
-      "authors": "AAM Suradi",
-      "venue": "P3M Universitas DIPA Makassar",
-      "year": 2023,
-      "citedByCount": 0,
+      "id": "pub-5",
+      "title": "HORTICULTURE SMART FARMING FOR ENHANCED EFFICIENCY IN INDUSTRY 4.0 PERFORMANCE",
+      "authors": "Arifin, N; Insani, C; Milasari, M; Rasyid, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2024,
+      "citedByCount": 2,
       "tags": [
-        "Eye Tracking",
-        "Computer Vision"
+        "Agriculture"
       ],
-      "id": "pub-28",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:hFOr9nPyWt4C"
+      "doi": "10.52436/1.jutif.2024.5.5.2728",
+      "openAlexId": "W4410468802"
     },
     {
-      "title": "Prosiding; Perancangan Sistem Absensi Lapangan Berbasis Web Pada PT. Entolu Buana Mandiri",
-      "authors": "I Djafar, MF Rasyid, SR Arifin",
-      "venue": "P3M Universitas DIPA Makassar",
-      "year": 2023,
-      "citedByCount": 0,
+      "id": "pub-6",
+      "title": "LEAF DISEASE DETECTION IN TOMATO PLANTS USING XCEPTION MODEL IN CONVOLUTIONAL NEURAL NETWORK METHOD",
+      "authors": "Arifin, N; Mar'atuttahirah; Rusman, J; Rasyid, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2024,
+      "citedByCount": 5,
       "tags": [
-        "Research"
+        "Machine Learning",
+        "Pattern Recognition"
       ],
-      "id": "pub-29",
-      "doi": null,
-      "scholarLink": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0BpWFwMAAAAJ&pagesize=100&citation_for_view=0BpWFwMAAAAJ:UebtZRa9Y70C"
+      "doi": "10.52436/1.jutif.2024.5.2.1926",
+      "openAlexId": "W4410468675"
     },
     {
-      "id": "pub-1792555543-0",
+      "id": "pub-7",
+      "title": "Sistem Deteksi Kantuk Pengemudi Mobil Berdasarkan Analisis Rasio Mata Menggunakan Computer Vision",
+      "authors": "Suradi, A; Alam, S; Mushaf, M; Rasyid, M; Djafar, I",
+      "venue": "JUKI Jurnal Komputer dan Informatika",
+      "year": 2023,
+      "citedByCount": 10,
+      "tags": [
+        "Computer Vision",
+        "Machine Learning"
+      ],
+      "doi": null,
+      "openAlexId": "W7218120265"
+    },
+    {
+      "id": "pub-8",
       "title": "SOSIALISASI LITERASI DIGITAL PADA PELAKU UMKM DI PULAU KODINGARENG MENUJU “UMKM NAIK KELAS, UMKM GO DIGITAL”",
-      "authors": "Sri Wahyuningsih Piu, Muhammad Shazwan Khir Mohd Rizal, Arham Arifin, Andi Asvin Mahersatillah Suradi, Muhammad Furqan Rasyid, Imran Djafar, Asmah Akhriana, Sitti Aisa, Santi Santi, Suci Ramadhani Arifin",
+      "authors": "Piu, S; Rizal, M; Arifin, A; Suradi, A; Rasyid, M; Djafar, I; et al.",
       "venue": "Dedikasi Jurnal Pengabdian Kepada Masyarakat",
       "year": 2023,
-      "citedByCount": 0,
+      "citedByCount": 1,
       "tags": [
         "Research"
       ],
       "doi": "10.46368/dpkm.v3i2.1102",
-      "pdf_url": "https://jurnalstkipmelawi.ac.id/index.php/JDPM/article/download/1102/pdf"
+      "openAlexId": "W4409845243"
+    },
+    {
+      "id": "pub-9",
+      "title": "Pelatihan teknologi informasi pada kantor kelurahan Barrang Caddi Kepulauan Sangkarrang",
+      "authors": "Aini, N; Hasmin, E; Heriadi, H; Samsie, I; Aisa, S; Rasyid, M; et al.",
+      "venue": "ABSYARA Jurnal Pengabdian Pada Masyarakat",
+      "year": 2023,
+      "citedByCount": 2,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.29408/ab.v4i1.15906",
+      "openAlexId": "W4385667864"
+    },
+    {
+      "id": "pub-10",
+      "title": "Deteksi Mata di Video Smartphone Menggunakan Mediapipe Python",
+      "authors": "Rasyid, M; Mustafa, M; Suradi, A; Rizal, M; Mushaf, M; Arifin, A",
+      "venue": "JOINTECS (Journal of Information Technology and Computer Science)",
+      "year": 2023,
+      "citedByCount": 3,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.31328/jointecs.v8i2.4562",
+      "openAlexId": "W4384038582"
+    },
+    {
+      "id": "pub-11",
+      "title": "Introduction Internet of Things Design for Students in SMKs Darul Ulum Layoa Bantaeng",
+      "authors": "Rasyid, M; Rizal, M; Musu, W",
+      "venue": "ETHOS (Jurnal Penelitian dan Pengabdian)",
+      "year": 2023,
+      "citedByCount": 2,
+      "tags": [
+        "IoT"
+      ],
+      "doi": "10.29313/ethos.v11i2.11344",
+      "openAlexId": "W4390622226"
+    },
+    {
+      "id": "pub-12",
+      "title": "A MACHINE LEARNING APPROACH TO EYE BLINK DETECTION IN LOW-LIGHT VIDEOS",
+      "authors": "Rasyid, M; Rizal, M; Musu, W; Hadis, M",
+      "venue": "Jurnal Teknik Informatika (Jutif)",
+      "year": 2023,
+      "citedByCount": 2,
+      "tags": [
+        "Machine Learning",
+        "Computer Vision"
+      ],
+      "doi": "10.52436/1.jutif.2023.4.3.1024",
+      "openAlexId": "W4385639890"
+    },
+    {
+      "id": "pub-13",
+      "title": "Peningkatan Mutu Pembelajaran Guru Bidang Studi Basis Data dalam Menghadapi Ujian Kompetensi Keahlian (UKK) SMKS Mutiara Ilmu Makassar",
+      "authors": "Mustafa, M; Aryasa, K; Rasyid, M",
+      "venue": "Room of Civil Society Development",
+      "year": 2023,
+      "citedByCount": 3,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.59110/rcsd.191",
+      "openAlexId": "W4385079838"
+    },
+    {
+      "id": "pub-14",
+      "title": "Python Model Predicts Covid-19 Cases since Omicron in Indonesia",
+      "authors": "Rasyid, M",
+      "venue": "Jurnal CoreIT Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
+      "year": 2023,
+      "citedByCount": 2,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.24014/coreit.v9i1.18908",
+      "openAlexId": "W4382315019"
+    },
+    {
+      "id": "pub-15",
+      "title": "Aplikasi Pengolahan Citra: Kombinasi Edge Detection dan LBPH (Local Binary Pattern Histogram) Untuk Pengenalan Daun Herbal",
+      "authors": "Rasyid, M; Mustafa, M",
+      "venue": "DOUBLECLICK Journal of Computer and Information Technology",
+      "year": 2023,
+      "citedByCount": 0,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.25273/doubleclick.v6i2.12446",
+      "openAlexId": "W4385352711"
+    },
+    {
+      "id": "pub-16",
+      "title": "Deteksi Tingkat Kematangan Buah Apel Menggunakan Segmentasi Ruang Warna HSV",
+      "authors": "Suradi, A; Rasyid, M; Mushaf, M; Rizal, M",
+      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
+      "year": 2023,
+      "citedByCount": 10,
+      "tags": [
+        "Machine Learning",
+        "Pattern Recognition"
+      ],
+      "doi": null,
+      "openAlexId": "W7215783593"
+    },
+    {
+      "id": "pub-17",
+      "title": "Sistem Informasi Penyewaan Mobil Berbasis Web Pada CV Relis Jaya Rajasa",
+      "authors": "Mushaf, M; Mahersatillah, A; Rasyid, M; Dewi, I",
+      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
+      "year": 2023,
+      "citedByCount": 2,
+      "tags": [
+        "Information System"
+      ],
+      "doi": null,
+      "openAlexId": "W7216237159"
+    },
+    {
+      "id": "pub-18",
+      "title": "Perancangan Sistem Absensi Lapangan Berbasis Web Pada PT. Entolu Buana Mandiri",
+      "authors": "Djafar, I; Irsal, I; Rasyid, M; Arifin, S",
+      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
+      "year": 2023,
+      "citedByCount": 1,
+      "tags": [
+        "Research"
+      ],
+      "doi": null,
+      "openAlexId": "W7215716680"
+    },
+    {
+      "id": "pub-19",
+      "title": "Utilization of Telegram application As an Information Media Face Mask Detection Result",
+      "authors": "Rasyid, M; Suradi, A; Arifin, A; Rizal, M; Mushaf, M",
+      "venue": "SISTEMASI",
+      "year": 2023,
+      "citedByCount": 2,
+      "tags": [
+        "Machine Learning"
+      ],
+      "doi": "10.32520/stmsi.v12i1.2264",
+      "openAlexId": "W4318706057"
+    },
+    {
+      "id": "pub-20",
+      "title": "Menghitung Akurasi Sistem Deteksi Masker Berdasarkan Arah Pandangan Kepala Objek",
+      "authors": "Rasyid, M; Mar'atuttahirah; Mustafa, M; Suvardi, A",
+      "venue": "CSRID (Computer Science Research and Its Development Journal)",
+      "year": 2022,
+      "citedByCount": 3,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.22303/csrid-.14.3.2022.203-214",
+      "openAlexId": "W4409520085"
+    },
+    {
+      "id": "pub-21",
+      "title": "Sistem Perhitungan Jumlah Kendaraan Berbasis Computer Vision",
+      "authors": "Suradi, A; Rasyid, M; Nasaruddin, N",
+      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
+      "year": 2022,
+      "citedByCount": 14,
+      "tags": [
+        "Research"
+      ],
+      "doi": null,
+      "openAlexId": "W7215895881"
+    },
+    {
+      "id": "pub-22",
+      "title": "Prediksi penyebaran Sub Varian omicron di Indonesia menggunakan Machine Learning",
+      "authors": "Rasyid, M; Djafar, I; Mahersatillah, A",
+      "venue": "SISITI : Seminar Ilmiah Sistem Informasi dan Teknologi Informasi",
+      "year": 2022,
+      "citedByCount": 10,
+      "tags": [
+        "Machine Learning"
+      ],
+      "doi": null,
+      "openAlexId": "W7216466825"
+    },
+    {
+      "id": "pub-23",
+      "title": "Comparison Of LBPH, Fisherface, and PCA For Facial Expression Recognition of Kindergarten Student",
+      "authors": "Rasyid, M",
+      "venue": "International Journal Education and Computer Studies (IJECS)",
+      "year": 2022,
+      "citedByCount": 6,
+      "tags": [
+        "Research"
+      ],
+      "doi": "10.35870/ijecs.v2i1.625",
+      "openAlexId": "W4312667796"
     }
   ]
 }
