@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-12-13T15:37:09.659578+00:00",
+  "lastUpdated": "2026-12-20T07:39:26.731501+00:00",
   "authorId": "A5039859155",
   "stats": {
-    "totalCitations": 87,
+    "totalCitations": 88,
     "hIndex": 5,
     "i10Index": 4,
     "totalPapers": 23
@@ -30,7 +30,7 @@
     },
     {
       "year": "2026",
-      "citations": 1,
+      "citations": 2,
       "papers": 2
     }
   ],
@@ -54,7 +54,7 @@
       "authors": "Rasyid, M; Matsui, T; Matsuda, Y; Suwa, H; Yasumoto, K",
       "venue": "Sensors and Materials",
       "year": 2026,
-      "citedByCount": 1,
+      "citedByCount": 2,
       "tags": [
         "HCI",
         "Computer Vision"
@@ -120,7 +120,7 @@
       "id": "pub-7",
       "title": "Sistem Deteksi Kantuk Pengemudi Mobil Berdasarkan Analisis Rasio Mata Menggunakan Computer Vision",
       "authors": "Suradi, A; Alam, S; Mushaf, M; Rasyid, M; Djafar, I",
-      "venue": "JUKI Jurnal Komputer dan Informatika",
+      "venue": "JUKI: Jurnal Komputer dan Informatika",
       "year": 2023,
       "citedByCount": 10,
       "tags": [
@@ -147,7 +147,7 @@
       "id": "pub-9",
       "title": "Pelatihan teknologi informasi pada kantor kelurahan Barrang Caddi Kepulauan Sangkarrang",
       "authors": "Aini, N; Hasmin, E; Heriadi, H; Samsie, I; Aisa, S; Rasyid, M; et al.",
-      "venue": "ABSYARA Jurnal Pengabdian Pada Masyarakat",
+      "venue": "ABSYARA: Jurnal Pengabdian Pada Masyarakat",
       "year": 2023,
       "citedByCount": 2,
       "tags": [
@@ -213,7 +213,7 @@
       "id": "pub-14",
       "title": "Python Model Predicts Covid-19 Cases since Omicron in Indonesia",
       "authors": "Rasyid, M",
-      "venue": "Jurnal CoreIT Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
+      "venue": "Jurnal CoreIT: Jurnal Hasil Penelitian Ilmu Komputer dan Teknologi Informasi",
       "year": 2023,
       "citedByCount": 2,
       "tags": [
@@ -226,7 +226,7 @@
       "id": "pub-15",
       "title": "Aplikasi Pengolahan Citra: Kombinasi Edge Detection dan LBPH (Local Binary Pattern Histogram) Untuk Pengenalan Daun Herbal",
       "authors": "Rasyid, M; Mustafa, M",
-      "venue": "DOUBLECLICK Journal of Computer and Information Technology",
+      "venue": "DOUBLECLICK: Journal of Computer and Information Technology",
       "year": 2023,
       "citedByCount": 0,
       "tags": [
